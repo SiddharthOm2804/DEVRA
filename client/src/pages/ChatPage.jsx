@@ -597,7 +597,7 @@ Try one of the quick suggestions below or type your inquiry.`,
       {/* INSPECTED SOURCE REFERENCE MODAL */}
       {inspectedReference && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0C101A] border border-slate-800 rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden shadow-2xl font-mono">
+          <div className="bg-abyssal-card border border-slate-800 rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden shadow-2xl font-mono">
             {/* Header */}
             <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-[#080C14]">
               <div className="flex items-center gap-2">
@@ -621,7 +621,7 @@ Try one of the quick suggestions below or type your inquiry.`,
             </div>
 
             {/* Code Body */}
-            <div className="p-4 overflow-y-auto flex-1 bg-[#06080E]">
+            <div className="p-4 overflow-y-auto flex-1 bg-abyssal-dark">
               <pre className="text-xs text-emerald-300 leading-relaxed overflow-x-auto whitespace-pre">
                 {inspectedReference.snippet || "// Source context ready"}
               </pre>

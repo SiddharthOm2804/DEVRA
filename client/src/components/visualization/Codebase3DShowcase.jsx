@@ -83,7 +83,7 @@ export default function Codebase3DShowcase() {
 
       {/* Metric Tiles Summary Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6 font-mono text-xs">
-        <div className="p-3.5 rounded-xl bg-[#0C101A] border border-slate-800/90 space-y-1">
+        <div className="p-3.5 rounded-xl bg-abyssal-card border border-slate-800/90 space-y-1">
           <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
             <Layers className="w-3.5 h-3.5 text-sky-400" />
             <span>Modules</span>
@@ -92,7 +92,7 @@ export default function Codebase3DShowcase() {
           <span className="text-[10px] text-slate-500">Domains segregated</span>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0C101A] border border-slate-800/90 space-y-1">
+        <div className="p-3.5 rounded-xl bg-abyssal-card border border-slate-800/90 space-y-1">
           <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
             <FolderGit2 className="w-3.5 h-3.5 text-emerald-400" />
             <span>Files</span>
@@ -101,7 +101,7 @@ export default function Codebase3DShowcase() {
           <span className="text-[10px] text-slate-500">AST parsed</span>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0C101A] border border-slate-800/90 space-y-1">
+        <div className="p-3.5 rounded-xl bg-abyssal-card border border-slate-800/90 space-y-1">
           <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
             <GitBranch className="w-3.5 h-3.5 text-indigo-400" />
             <span>Dependencies</span>
@@ -110,7 +110,7 @@ export default function Codebase3DShowcase() {
           <span className="text-[10px] text-emerald-400">0 Cycles detected</span>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0C101A] border border-slate-800/90 space-y-1">
+        <div className="p-3.5 rounded-xl bg-abyssal-card border border-slate-800/90 space-y-1">
           <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
             <Server className="w-3.5 h-3.5 text-purple-400" />
             <span>Services</span>
@@ -119,7 +119,7 @@ export default function Codebase3DShowcase() {
           <span className="text-[10px] text-slate-500">Event-driven</span>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0C101A] border border-slate-800/90 space-y-1">
+        <div className="p-3.5 rounded-xl bg-abyssal-card border border-slate-800/90 space-y-1">
           <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
             <Database className="w-3.5 h-3.5 text-amber-400" />
             <span>Database</span>
@@ -128,7 +128,7 @@ export default function Codebase3DShowcase() {
           <span className="text-[10px] text-slate-500">128-d L2 cosine</span>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0C101A] border border-slate-800/90 space-y-1">
+        <div className="p-3.5 rounded-xl bg-abyssal-card border border-slate-800/90 space-y-1">
           <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
             <Activity className="w-3.5 h-3.5 text-rose-400" />
             <span>Health Score</span>
@@ -139,7 +139,7 @@ export default function Codebase3DShowcase() {
       </div>
 
       {/* 3D Codebase Visualizer Container */}
-      <div className="rounded-2xl border border-slate-800 overflow-hidden shadow-2xl bg-[#070A0F]">
+      <div className="rounded-2xl border border-slate-800 overflow-hidden shadow-2xl bg-abyssal-dark">
         <CodebaseVisualizer3D
           analysis={analysis}
           repo={repo}

@@ -103,7 +103,7 @@ export default function ThreeScene() {
   const [hovered, setHovered] = useState(null);
 
   return (
-    <div className="relative w-full h-[340px] sm:h-[380px] rounded-xl overflow-hidden bg-[#0A0D14] border border-slate-800">
+    <div className="relative w-full h-[340px] sm:h-[380px] rounded-xl overflow-hidden bg-abyssal-card border border-slate-800">
       {/* Three.js Canvas */}
       <Canvas
         camera={{ position: [0, 0, 4.2], fov: 45 }}
@@ -129,7 +129,7 @@ export default function ThreeScene() {
 
       {/* Top Subtle Pill */}
       <div className="absolute top-3 left-3 pointer-events-none">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#0F1420]/90 border border-slate-800 text-[11px] font-mono text-slate-300">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-abyssal-surface/90 border border-slate-800 text-[11px] font-mono text-slate-300">
           <span className="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
           <span>Spatial AST Topology &bull; 7 Modules</span>
         </div>

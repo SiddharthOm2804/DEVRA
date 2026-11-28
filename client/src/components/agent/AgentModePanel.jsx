@@ -369,10 +369,10 @@ export default function AgentModePanel({ repositoryId, repositoryName }) {
               disabled={loading}
               className="flex-1 px-4 py-2.5 rounded-lg border text-sm font-mono transition-colors"
               style={{
-                backgroundColor: "#141E20",
-                color: "#F1F4ED",
-                borderColor: "#243437",
-                caretColor: "#61DCC4"
+                backgroundColor: "var(--bg-secondary)",
+                color: "var(--text-primary)",
+                borderColor: "var(--border-dark)",
+                caretColor: "var(--accent-jade)"
               }}
             />
             <Button
@@ -452,7 +452,7 @@ export default function AgentModePanel({ repositoryId, repositoryName }) {
           </div>
 
           {/* Progress Timeline Stepper */}
-          <div className="p-4 rounded-xl bg-[#0C101A] border border-slate-800 flex items-center justify-between text-xs font-mono">
+          <div className="p-4 rounded-xl bg-abyssal-card border border-slate-800 flex items-center justify-between text-xs font-mono">
             {[
               { num: 1, label: "Repo Analysis", done: true },
               { num: 2, label: "Planning", done: !!session.plan },
@@ -478,7 +478,7 @@ export default function AgentModePanel({ repositoryId, repositoryName }) {
 
           {/* PHASE 1: Plan Review Card */}
           {session.plan && (
-            <Card className="bg-[#0C101A] border-slate-800 space-y-4">
+            <Card className="bg-abyssal-card border-slate-800 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -585,7 +585,7 @@ export default function AgentModePanel({ repositoryId, repositoryName }) {
 
           {/* PHASE 2: Proposed Changes & Diff Preview */}
           {session.proposedChanges && session.proposedChanges.length > 0 && (
-            <Card className="bg-[#0C101A] border-slate-800 space-y-4">
+            <Card className="bg-abyssal-card border-slate-800 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div>
                   <h3 className="text-sm font-bold font-mono text-white flex items-center gap-2">
@@ -616,7 +616,7 @@ export default function AgentModePanel({ repositoryId, repositoryName }) {
                 {session.proposedChanges.map((change, idx) => (
                   <div
                     key={idx}
-                    className="rounded-lg border border-slate-800 overflow-hidden bg-[#080B11]"
+                    className="rounded-lg border border-slate-800 overflow-hidden bg-abyssal-dark"
                   >
                     {/* Diff Header */}
                     <div
@@ -724,7 +724,7 @@ export default function AgentModePanel({ repositoryId, repositoryName }) {
 
       {/* Past Sessions History */}
       {pastSessions.length > 0 && (
-        <Card className="bg-[#0C101A] border-slate-800 space-y-3">
+        <Card className="bg-abyssal-card border-slate-800 space-y-3">
           <div className="flex items-center justify-between border-b border-slate-800 pb-2">
             <h4 className="text-xs font-bold font-mono text-slate-400 flex items-center gap-1.5 uppercase">
               <History className="w-3.5 h-3.5 text-slate-500" />

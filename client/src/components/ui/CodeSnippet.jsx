@@ -18,7 +18,7 @@ export default function CodeSnippet({
   const lines = code.trim().split("\n");
 
   return (
-    <div className="rounded-lg overflow-hidden border border-slate-800 bg-[#0A0D14] text-xs font-mono">
+    <div className="rounded-lg overflow-hidden border border-slate-800 bg-abyssal-card text-xs font-mono">
       {/* Code Header Bar */}
       <div className="flex items-center justify-between px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 text-slate-400">
         <span className="text-[11px] text-slate-300 font-medium">

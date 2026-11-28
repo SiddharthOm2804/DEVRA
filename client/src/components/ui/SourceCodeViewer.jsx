@@ -202,7 +202,7 @@ export default function SourceCodeViewer({
   // State 1: Loading
   if (loading) {
     return (
-      <div className="rounded-xl border border-slate-800 bg-[#0A0D14] p-8 text-center space-y-3 font-mono text-xs">
+      <div className="rounded-xl border border-slate-800 bg-abyssal-card p-8 text-center space-y-3 font-mono text-xs">
         <div className="w-8 h-8 rounded-full border-2 border-sky-500/20 border-t-sky-400 animate-spin mx-auto" />
         <p className="text-slate-300 font-semibold tracking-wide">Loading source code...</p>
         <p className="text-[11px] text-slate-500">Fetching verified file contents from repository</p>
@@ -235,7 +235,7 @@ export default function SourceCodeViewer({
   // State 3: Binary file
   if (file?.isBinary) {
     return (
-      <div className="rounded-xl border border-slate-800 bg-[#0A0D14] p-6 text-center space-y-2 font-mono text-xs text-slate-400">
+      <div className="rounded-xl border border-slate-800 bg-abyssal-card p-6 text-center space-y-2 font-mono text-xs text-slate-400">
         <FileQuestion className="w-8 h-8 mx-auto text-slate-500" />
         <p className="text-slate-200 font-semibold">Binary File</p>
         <p className="text-[11px] text-slate-400">Source preview is not available for this binary file.</p>
@@ -252,8 +252,8 @@ export default function SourceCodeViewer({
 
   return (
     <div
-      className={`rounded-xl border border-slate-800 bg-[#080B11] text-xs font-mono flex flex-col transition-all duration-200 ${
-        isExpanded ? "fixed inset-4 z-50 shadow-2xl bg-[#080B11]/98 backdrop-blur-md" : "w-full"
+      className={`rounded-xl border border-slate-800 bg-abyssal-dark text-xs font-mono flex flex-col transition-all duration-200 ${
+        isExpanded ? "fixed inset-4 z-50 shadow-2xl bg-abyssal-dark/98 backdrop-blur-md" : "w-full"
       }`}
       style={{ maxHeight: isExpanded ? "calc(100vh - 2rem)" : "500px" }}
     >
@@ -395,7 +395,7 @@ export default function SourceCodeViewer({
       {/* Code Table Viewport */}
       <div
         ref={codeContainerRef}
-        className="flex-1 overflow-auto p-2 bg-[#080B11] text-slate-200 font-mono text-[11px] leading-relaxed select-text"
+        className="flex-1 overflow-auto p-2 bg-abyssal-dark text-slate-200 font-mono text-[11px] leading-relaxed select-text"
       >
         {rawLines.length === 0 ? (
           <div className="py-8 text-center text-slate-500 italic">

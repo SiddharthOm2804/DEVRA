@@ -916,7 +916,7 @@ export default function RepositoryPage() {
       {/* ======================================================== */}
       {showConnectModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-2xl bg-[#0C101A] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+          <div className="w-full max-w-2xl bg-abyssal-card border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
             {/* Modal Header */}
             <div className="p-6 border-b border-slate-800/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -992,7 +992,7 @@ export default function RepositoryPage() {
                       value={ghRepoSearch}
                       onChange={(e) => setGhRepoSearch(e.target.value)}
                       placeholder="Filter available GitHub repositories..."
-                      className="w-full pl-9 pr-3.5 py-2 rounded-lg bg-[#080B11] border border-slate-800 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full pl-9 pr-3.5 py-2 rounded-lg bg-abyssal-dark border border-slate-800 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 font-mono"
                     />
                   </div>
 
@@ -1111,7 +1111,7 @@ export default function RepositoryPage() {
                       placeholder="e.g. octocat, your-github-handle"
                       value={connectUsername}
                       onChange={(e) => setConnectUsername(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-lg bg-[#080B11] border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full px-3.5 py-2 rounded-lg bg-abyssal-dark border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
                     />
                   </div>
 
@@ -1125,7 +1125,7 @@ export default function RepositoryPage() {
                       placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
                       value={connectToken}
                       onChange={(e) => setConnectToken(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-lg bg-[#080B11] border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full px-3.5 py-2 rounded-lg bg-abyssal-dark border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
                     />
                   </div>
 
@@ -1160,7 +1160,7 @@ export default function RepositoryPage() {
                       placeholder="e.g. quantum-cache"
                       value={manualForm.name}
                       onChange={(e) => setManualForm({ ...manualForm, name: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-lg bg-[#080B11] border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full px-3.5 py-2 rounded-lg bg-abyssal-dark border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
                     />
                   </div>
 
@@ -1171,7 +1171,7 @@ export default function RepositoryPage() {
                       placeholder="High-throughput distributed service..."
                       value={manualForm.description}
                       onChange={(e) => setManualForm({ ...manualForm, description: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-lg bg-[#080B11] border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full px-3.5 py-2 rounded-lg bg-abyssal-dark border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
                     />
                   </div>
 
@@ -1181,7 +1181,7 @@ export default function RepositoryPage() {
                       <select
                         value={manualForm.language}
                         onChange={(e) => setManualForm({ ...manualForm, language: e.target.value })}
-                        className="w-full px-3 py-2 rounded-lg bg-[#080B11] border border-slate-800 text-xs text-slate-100 focus:outline-none focus:border-sky-500 font-mono"
+                        className="w-full px-3 py-2 rounded-lg bg-abyssal-dark border border-slate-800 text-xs text-slate-100 focus:outline-none focus:border-sky-500 font-mono"
                       >
                         <option value="TypeScript">TypeScript</option>
                         <option value="Go">Go</option>
@@ -1197,7 +1197,7 @@ export default function RepositoryPage() {
                         type="text"
                         value={manualForm.activeBranch}
                         onChange={(e) => setManualForm({ ...manualForm, activeBranch: e.target.value })}
-                        className="w-full px-3.5 py-2 rounded-lg bg-[#080B11] border border-slate-800 text-xs text-slate-100 focus:outline-none focus:border-sky-500 font-mono"
+                        className="w-full px-3.5 py-2 rounded-lg bg-abyssal-dark border border-slate-800 text-xs text-slate-100 focus:outline-none focus:border-sky-500 font-mono"
                       />
                     </div>
                   </div>
@@ -1209,7 +1209,7 @@ export default function RepositoryPage() {
                       placeholder="https://github.com/org/repo.git"
                       value={manualForm.gitUrl}
                       onChange={(e) => setManualForm({ ...manualForm, gitUrl: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-lg bg-[#080B11] border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-full px-3.5 py-2 rounded-lg bg-abyssal-dark border border-slate-800 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
                     />
                   </div>
 

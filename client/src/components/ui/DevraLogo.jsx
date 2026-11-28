@@ -16,8 +16,8 @@ export function DevraIcon({ className = "w-6 h-6", glow = false }) {
       >
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#55D6BE" />
-            <stop offset="100%" stopColor="#D5E56B" />
+            <stop offset="0%" stopColor="#43C7E8" />
+            <stop offset="100%" stopColor="#7397F5" />
           </linearGradient>
         </defs>
 
@@ -27,7 +27,7 @@ export function DevraIcon({ className = "w-6 h-6", glow = false }) {
           stroke={`url(#${gradientId})`}
           strokeWidth="2.4"
           strokeLinejoin="round"
-          fill="#112522"
+          fill="#111C2A"
         />
 
         {/* Internal Connected Tri-Node Core */}
@@ -39,10 +39,10 @@ export function DevraIcon({ className = "w-6 h-6", glow = false }) {
         />
 
         {/* Core Nexus Center Nodes */}
-        <circle cx="20" cy="20" r="2.8" fill="#55D6BE" />
-        <circle cx="20" cy="12" r="2" fill="#D5E56B" />
-        <circle cx="13" cy="25" r="2" fill="#55D6BE" />
-        <circle cx="27" cy="25" r="2" fill="#D5E56B" />
+        <circle cx="20" cy="20" r="2.8" fill="#43C7E8" />
+        <circle cx="20" cy="12" r="2" fill="#7397F5" />
+        <circle cx="13" cy="25" r="2" fill="#43C7E8" />
+        <circle cx="27" cy="25" r="2" fill="#7397F5" />
       </svg>
     </div>
   );

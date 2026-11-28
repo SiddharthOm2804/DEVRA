@@ -604,7 +604,7 @@ export default function CodebaseVisualizer3D({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full rounded-xl overflow-hidden bg-[#070A0F] border border-slate-800 transition-all ${
+      className={`relative w-full rounded-xl overflow-hidden bg-abyssal-dark border border-slate-800 transition-all ${
         isFullscreen
           ? "fixed inset-0 z-50 rounded-none border-none h-screen w-screen"
           : "h-[650px] sm:h-[720px]"
@@ -870,13 +870,13 @@ export default function CodebaseVisualizer3D({
           }}
         >
           {/* Background color */}
-          <color attach="background" args={["#070A0F"]} />
+          <color attach="background" args={["#0B1017"]} />
 
           {/* Lighting */}
           <ambientLight intensity={0.7} />
           <directionalLight position={[10, 15, 10]} intensity={1.3} color="#f8fafc" />
           <pointLight position={[-10, 8, -5]} intensity={0.6} color="#38bdf8" />
-          <pointLight position={[10, -5, 5]} intensity={0.5} color="#34d399" />
+          <pointLight position={[10, -5, 5]} intensity={0.5} color="#7397f5" />
 
           {/* Spatial Grid Ground */}
           <gridHelper args={[40, 40, "#1e293b", "#0f172a"]} position={[0, -4.5, 0]} />

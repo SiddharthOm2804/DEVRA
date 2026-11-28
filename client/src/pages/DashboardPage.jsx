@@ -433,7 +433,7 @@ export default function DashboardPage() {
                       <div className="flex items-center gap-2">
                         <span
                           className="w-2.5 h-2.5 rounded-full"
-                          style={{ backgroundColor: repo.languageColor || "#55D6BE" }}
+                          style={{ backgroundColor: repo.languageColor || "#43C7E8" }}
                         ></span>
                         <span className="font-mono text-xs font-semibold text-abyssal-ivory group-hover:text-abyssal-jade transition-colors">
                           {repo.name}

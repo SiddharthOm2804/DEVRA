@@ -5,13 +5,13 @@ import * as THREE from "three";
 
 /**
  * 3D Glass Lettering Mesh
- * Creates physical, translucent glass letterforms for DEVRA with jade tint and citron reflections.
+ * Creates physical, translucent glass letterforms for DEVRA with cyan tint and blue reflections.
  * Utilizes MeshPhysicalMaterial with transmission, roughness, thickness, and chromatic dispersion.
  */
 function GlassTypography3D({ scrollProgress = 0, mousePos = { x: 0, y: 0 } }) {
   const groupRef = useRef();
-  const lightJadeRef = useRef();
-  const lightCitronRef = useRef();
+  const lightGreenRef = useRef();
+  const lightBlueRef = useRef();
 
   // Create curved cursive letter paths for "DEVRA"
   const letterGeometries = useMemo(() => {
@@ -55,7 +55,7 @@ function GlassTypography3D({ scrollProgress = 0, mousePos = { x: 0, y: 0 } }) {
       offset: [0.1, 0, 0]
     });
 
-    // V - Sharp calligraphic descent and ascending jade sweep
+    // V - Sharp calligraphic descent and ascending cyan sweep
     const vCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-0.9, 0.9, 0.2),
       new THREE.Vector3(-0.7, 0.1, 0.4),
@@ -104,12 +104,12 @@ function GlassTypography3D({ scrollProgress = 0, mousePos = { x: 0, y: 0 } }) {
     return curves;
   }, []);
 
-  // Jade Translucent Glass Material
+  // Cyan Translucent Glass Material
   // Reacts to opacity decay from user scroll
   const glassMaterial = useMemo(() => {
     return new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#55D6BE"), // Mineral Jade
-      emissive: new THREE.Color("#0d2e28"),
+      color: new THREE.Color("#43C7E8"),
+      emissive: new THREE.Color("#102E3B"),
       emissiveIntensity: 0.35,
       metalness: 0.1,
       roughness: 0.12,
@@ -165,36 +165,36 @@ function GlassTypography3D({ scrollProgress = 0, mousePos = { x: 0, y: 0 } }) {
     glassMaterial.opacity = THREE.MathUtils.lerp(glassMaterial.opacity, targetOpacity, 0.1);
 
     // Dynamic Jade / Citron lighting orbital animation
-    if (lightJadeRef.current) {
-      lightJadeRef.current.position.x = Math.sin(t * 0.8) * 5;
-      lightJadeRef.current.position.y = Math.cos(t * 0.6) * 3 + 1;
+    if (lightGreenRef.current) {
+      lightGreenRef.current.position.x = Math.sin(t * 0.8) * 5;
+      lightGreenRef.current.position.y = Math.cos(t * 0.6) * 3 + 1;
     }
-    if (lightCitronRef.current) {
-      lightCitronRef.current.position.x = Math.cos(t * 0.7) * 4;
-      lightCitronRef.current.position.z = Math.sin(t * 0.9) * 3 + 2;
+    if (lightBlueRef.current) {
+      lightBlueRef.current.position.x = Math.cos(t * 0.7) * 4;
+      lightBlueRef.current.position.z = Math.sin(t * 0.9) * 3 + 2;
     }
   });
 
   return (
     <group ref={groupRef} position={[0, 0, -0.5]} scale={[1.15, 1.15, 1.15]}>
-      {/* Jade Edge Lighting & Citron Rim Light */}
+      {/* Green edge lighting, cyan glass, and blue rim light */}
       <pointLight
-        ref={lightJadeRef}
-        color="#55D6BE"
-        intensity={2.8}
+        ref={lightGreenRef}
+        color="#4ADE80"
+        intensity={2.1}
         distance={14}
         decay={2}
         position={[2, 2, 3]}
       />
       <pointLight
-        ref={lightCitronRef}
-        color="#D5E56B"
+        ref={lightBlueRef}
+        color="#7397F5"
         intensity={2.2}
         distance={12}
         decay={2}
         position={[-3, -1, 2]}
       />
-      <ambientLight intensity={0.5} color="#112522" />
+      <ambientLight intensity={0.5} color="#111C2A" />
 
       {/* Glass Curves rendering DEVRA */}
       {letterGeometries.map((letter, idx) => (
@@ -221,7 +221,7 @@ function FallbackGlassTypography({ scrollOpacity = 1 }) {
       className="absolute inset-0 flex items-center justify-center pointer-events-none select-none transition-opacity duration-300 overflow-hidden"
       style={{ opacity: scrollOpacity }}
     >
-      <div className="relative font-display font-extrabold uppercase text-[clamp(4.5rem,16vw,15rem)] leading-none tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-r from-abyssal-jade/25 via-abyssal-citron/20 to-abyssal-jade/30 drop-shadow-[0_20px_40px_rgba(85,214,190,0.2)] blur-[0.4px] scale-105 transform -translate-y-4">
+      <div className="relative font-display font-extrabold uppercase text-[clamp(4.5rem,16vw,15rem)] leading-none tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-r from-[#4ADE80]/25 via-[#43C7E8]/25 to-[#7397F5]/30 drop-shadow-[0_20px_40px_rgba(67,199,232,0.18)] blur-[0.4px] scale-105 transform -translate-y-4">
         DEVRA
       </div>
     </div>
@@ -290,7 +290,7 @@ export default function HeroGlassTypography3D() {
       style={{ opacity: containerOpacity }}
     >
       {/* Deep Petrol Radial Glow behind the Glass Letters */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[900px] h-[450px] bg-abyssal-jade/10 blur-[130px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[900px] h-[450px] bg-emerald-400/8 blur-[130px] rounded-full pointer-events-none" />
       <div className="absolute top-1/3 right-1/4 w-[400px] h-[300px] bg-abyssal-citron/8 blur-[110px] rounded-full pointer-events-none" />
 
       {/* Stylized background typographic overlay for enhanced depth */}

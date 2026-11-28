@@ -536,7 +536,7 @@ export default function RepositoryDetailsPage() {
       {/* TAB: 3D Codebase Explorer */}
       {activeTab === "3d" && hasFiles && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0C101A] p-4 rounded-xl border border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-abyssal-card p-4 rounded-xl border border-slate-800">
             <div>
               <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
                 <Network className="w-4 h-4 text-sky-400" />
@@ -705,7 +705,7 @@ export default function RepositoryDetailsPage() {
       {activeTab === "modules" && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {(analysis?.modules || []).map((mod, idx) => (
-            <Card key={idx} className="bg-[#0C101A] border-slate-800 space-y-3">
+            <Card key={idx} className="bg-abyssal-card border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Boxes className="w-4 h-4 text-sky-400" />
@@ -728,7 +728,7 @@ export default function RepositoryDetailsPage() {
 
       {/* TAB 3: Dependencies */}
       {activeTab === "dependencies" && (
-        <Card className="bg-[#0C101A] border-slate-800 space-y-4">
+        <Card className="bg-abyssal-card border-slate-800 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-4">
             <div>
               <h3 className="text-sm font-bold font-mono text-white flex items-center gap-2">
@@ -779,7 +779,7 @@ export default function RepositoryDetailsPage() {
             </span>
           </div>
 
-          <div className="rounded-lg border border-slate-800 overflow-hidden divide-y divide-slate-800/80 bg-[#080B11] text-xs font-mono">
+          <div className="rounded-lg border border-slate-800 overflow-hidden divide-y divide-slate-800/80 bg-abyssal-dark text-xs font-mono">
             {!hasFiles && <p className="p-6 text-center text-sm text-slate-400">No tracked files were found on this branch.</p>}
             {fileTree.map((item, idx) => (
               <div

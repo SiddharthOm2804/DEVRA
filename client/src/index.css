@@ -9,29 +9,29 @@
   font-family: var(--font-ui);
   letter-spacing: -0.012em;
 
-  /* ABYSSAL JADE COLOR SYSTEM */
-  --bg-dark: #070B0D;           /* Abyssal Dark */
-  --bg-dark-surface: #0E1517;   /* Elevated Card */
-  --bg-secondary: #141E20;      /* Secondary Surface */
-  --border-dark: #243437;       /* Border */
-  --border-light: #355052;
-  --text-primary: #F1F4ED;      /* Opal Ivory */
-  --text-secondary: #ADBCB7;    /* Secondary Text */
-  --text-muted: #788B86;        /* Muted Text */
+  /* Charcoal and slate command-center palette */
+  --bg-dark: #0B1017;
+  --bg-dark-surface: #141C27;
+  --bg-secondary: #1C2735;
+  --border-dark: #2B3A4D;
+  --border-light: #41556E;
+  --text-primary: #F2F6FC;
+  --text-secondary: #B2C0D0;
+  --text-muted: #8494A8;
 
-  --accent-jade: #61DCC4;       /* Mineral Jade */
-  --accent-citron: #D8E78A;     /* Signature Citron */
-  --color-error: #F17C78;
+  --accent-jade: #43C7E8;       /* Legacy alias: cyan interaction accent */
+  --accent-citron: #7397F5;     /* Legacy alias: blue secondary accent */
+  --color-error: #FB7185;
 
-  /* Legacy brand token aliases mapped to Abyssal Jade */
-  --bg-light: #0B1113;
-  --bg-card: #0E1517;
-  --text-light-primary: #F1F4ED;
-  --text-light-muted: #ADBCB7;
-  --text-dark-primary: #F1F4ED;
-  --text-dark-muted: #788B86;
-  --accent-lavender: #61DCC4;
-  --accent-blue: #D8E78A;
+  /* Legacy token aliases kept for existing components */
+  --bg-light: #101720;
+  --bg-card: #141C27;
+  --text-light-primary: #F2F6FC;
+  --text-light-muted: #B2C0D0;
+  --text-dark-primary: #F2F6FC;
+  --text-dark-muted: #8494A8;
+  --accent-lavender: #43C7E8;
+  --accent-blue: #7397F5;
 }
 
 code, pre, .font-mono {
@@ -70,8 +70,8 @@ button, a {
 }
 
 ::selection {
-  background: rgba(97, 220, 196, 0.27);
-  color: #F1F4ED;
+  background: rgba(67, 199, 232, 0.25);
+  color: #F2F6FC;
 }
 
 :focus-visible {
@@ -82,21 +82,21 @@ button, a {
 /* Subtle architectural grid pattern */
 .bg-devra-grid {
   background-size: 32px 32px;
-  background-image: radial-gradient(circle, rgba(97, 220, 196, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(67, 199, 232, 0.08) 1px, transparent 1px);
 }
 
 .bg-devra-grid-light {
   background-size: 32px 32px;
-  background-image: radial-gradient(circle, rgba(97, 220, 196, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(67, 199, 232, 0.055) 1px, transparent 1px);
 }
 
 /* Atmospheric Radials */
 .bg-radial-hero {
-  background: radial-gradient(circle at 50% 0%, rgba(97, 220, 196, 0.12) 0%, rgba(7, 11, 13, 0) 70%);
+  background: radial-gradient(circle at 50% 0%, rgba(67, 199, 232, 0.10) 0%, rgba(11, 16, 23, 0) 70%);
 }
 
 .bg-radial-citron {
-  background: radial-gradient(circle at 100% 100%, rgba(216, 231, 138, 0.09) 0%, rgba(7, 11, 13, 0) 65%);
+  background: radial-gradient(circle at 100% 100%, rgba(115, 151, 245, 0.08) 0%, rgba(11, 16, 23, 0) 65%);
 }
 
 /* Card and Surface Classes */
@@ -110,7 +110,7 @@ button, a {
 .card-dark {
   background-color: var(--bg-dark-surface);
   border: 1px solid var(--border-dark);
-  color: #F1F4ED;
+  color: #F2F6FC;
 }
 
 /* Custom subtle scrollbars */
@@ -119,84 +119,84 @@ button, a {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #070B0D;
+  background: #0B1017;
 }
 ::-webkit-scrollbar-thumb {
-  background: #243437;
+  background: #2B3A4D;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #61DCC4;
+  background: #43C7E8;
 }
 
 /* Dark mode scrollbars */
 .dark-scroll::-webkit-scrollbar-track {
-  background: #070B0D;
+  background: #0B1017;
 }
 .dark-scroll::-webkit-scrollbar-thumb {
-  background: #243437;
+  background: #2B3A4D;
 }
 .dark-scroll::-webkit-scrollbar-thumb:hover {
-  background: #61DCC4;
+  background: #43C7E8;
 }
 
 /* Keep legacy light utility classes in step with the app's dark-first palette. */
 .dark .bg-white,
-.dark .hover\:bg-white:hover { background-color: #10191B; }
-.dark .focus\:bg-white:focus { background-color: #10191B; }
+.dark .hover\:bg-white:hover { background-color: #141C27; }
+.dark .focus\:bg-white:focus { background-color: #141C27; }
 .dark .bg-slate-50,
-.dark .hover\:bg-slate-50:hover { background-color: #0B1214; }
-.dark .bg-slate-100 { background-color: #131D1F; }
-.dark .bg-indigo-50 { background-color: rgba(97, 220, 196, 0.09); }
+.dark .hover\:bg-slate-50:hover { background-color: #101720; }
+.dark .bg-slate-100 { background-color: #1C2735; }
+.dark .bg-indigo-50 { background-color: rgba(67, 199, 232, 0.10); }
 .dark .border-slate-100,
 .dark .border-slate-200,
-.dark .border-indigo-100 { border-color: #243437; }
-.dark .divide-slate-200\/80 > :not([hidden]) ~ :not([hidden]) { border-color: #243437; }
+.dark .border-indigo-100 { border-color: #2B3A4D; }
+.dark .divide-slate-200\/80 > :not([hidden]) ~ :not([hidden]) { border-color: #2B3A4D; }
 .dark .text-slate-900,
-.dark .hover\:text-slate-900:hover { color: #F1F4ED; }
-.dark .text-slate-800 { color: #DCE5DF; }
-.dark .text-slate-700 { color: #C0CEC8; }
-.dark .text-slate-600 { color: #ADBCB7; }
-.dark .text-slate-500 { color: #859792; }
-.dark .placeholder-slate-400::placeholder { color: #788B86; }
-.dark .text-indigo-700 { color: #61DCC4; }
+.dark .hover\:text-slate-900:hover { color: #F2F6FC; }
+.dark .text-slate-800 { color: #D9E2ED; }
+.dark .text-slate-700 { color: #C3CFDD; }
+.dark .text-slate-600 { color: #B2C0D0; }
+.dark .text-slate-500 { color: #91A1B5; }
+.dark .placeholder-slate-400::placeholder { color: #8494A8; }
+.dark .text-indigo-700 { color: #43C7E8; }
 
 /* Ensure textual form inputs and textareas have crisp readable text and dark surface while preserving checkboxes/radios */
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
 textarea,
 select {
-  background-color: #141E20;
-  color: #F1F4ED;
-  caret-color: #61DCC4;
-  border-color: #243437;
+  background-color: #1C2735;
+  color: #F2F6FC;
+  caret-color: #43C7E8;
+  border-color: #2B3A4D;
 }
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):focus,
 textarea:focus,
 select:focus {
-  background-color: #141E20;
-  color: #F1F4ED;
-  border-color: #61DCC4;
+  background-color: #1C2735;
+  color: #F2F6FC;
+  border-color: #43C7E8;
   outline: none;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #788B86;
+  color: #8494A8;
   opacity: 1;
 }
 
 .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
 .dark textarea,
 .dark select {
-  background-color: #141E20;
-  color: #F1F4ED;
-  caret-color: #61DCC4;
+  background-color: #1C2735;
+  color: #F2F6FC;
+  caret-color: #43C7E8;
 }
 
 .dark input::placeholder,
 .dark textarea::placeholder {
-  color: #788B86;
+  color: #8494A8;
   opacity: 1;
 }
 

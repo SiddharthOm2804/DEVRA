@@ -33,7 +33,7 @@ export default function StatCard({
           {value}
         </span>
         {badgeText && (
-          <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-abyssal-jade/15 text-abyssal-jade border border-abyssal-jade/30">
+          <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
             {badgeText}
           </span>
         )}
@@ -43,7 +43,7 @@ export default function StatCard({
       {typeof progress === "number" && (
         <div className="w-full rounded-full h-1.5 my-2 overflow-hidden bg-abyssal-surface border border-abyssal-border">
           <div
-            className="bg-abyssal-jade h-full rounded-full transition-all duration-500 shadow-jade-glow"
+            className="bg-emerald-400 h-full rounded-full transition-all duration-500"
             style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
           ></div>
         </div>
@@ -55,7 +55,7 @@ export default function StatCard({
           <span
             className={`font-mono font-semibold flex items-center gap-1 ${
               trendPositive === true
-                ? "text-abyssal-jade"
+                ? "text-emerald-400"
                 : trendPositive === false
                 ? "text-abyssal-error"
                 : "text-abyssal-muted"

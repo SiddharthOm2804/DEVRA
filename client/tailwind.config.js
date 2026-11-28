@@ -14,45 +14,45 @@ export default {
         mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
       },
       colors: {
-        // ABYSSAL JADE COLOR SYSTEM
+        // Charcoal, slate, cyan and blue command-center palette
         abyssal: {
-          dark: "#070B0D",       // Core petrol-black foundation (60%)
-          card: "#0E1517",       // Elevated card surface
-          surface: "#141E20",    // Secondary surface
-          border: "#243437",     // Subtle jade border
-          borderLight: "#355052",// Interactive hover border
-          jade: "#61DCC4",       // Mineral Jade primary accent
-          jadeHover: "#48C9B0",
-          citron: "#D8E78A",     // Signature Citron accent
-          citronHover: "#C8D878",
-          ivory: "#F1F4ED",      // Opal Ivory light text & light surfaces (20%)
-          secondary: "#ADBCB7",  // Secondary text
-          muted: "#788B86",      // Muted text
-          error: "#F17C78",      // Error state
+          dark: "#0B1017",
+          card: "#141C27",
+          surface: "#1C2735",
+          border: "#2B3A4D",
+          borderLight: "#41556E",
+          jade: "#43C7E8",       // Legacy name; cyan primary interaction accent
+          jadeHover: "#25B3D8",
+          citron: "#7397F5",     // Legacy name; blue secondary accent
+          citronHover: "#5C83E8",
+          ivory: "#F2F6FC",
+          secondary: "#B2C0D0",
+          muted: "#8494A8",
+          error: "#FB7185",
         },
-        // Core Balanced Palette mapped to Abyssal Jade
+        // Compatibility aliases for existing components
         brand: {
-          dark: "#070B0D",
-          darkSurface: "#0E1517",
-          darkBorder: "#243437",
-          light: "#0B1113",
-          card: "#141E20",
-          border: "#243437",
-          lavender: "#61DCC4",   // Re-mapped to Mineral Jade
-          lavenderHover: "#48C9B0",
-          blue: "#D8E78A",       // Re-mapped to Signature Citron
-          textDark: "#F1F4ED",
-          textMuted: "#788B86",
-          textLight: "#F1F4ED",
-          textLightMuted: "#ADBCB7",
+          dark: "#0B1017",
+          darkSurface: "#141C27",
+          darkBorder: "#2B3A4D",
+          light: "#101720",
+          card: "#1C2735",
+          border: "#2B3A4D",
+          lavender: "#43C7E8",
+          lavenderHover: "#25B3D8",
+          blue: "#7397F5",
+          textDark: "#F2F6FC",
+          textMuted: "#8494A8",
+          textLight: "#F2F6FC",
+          textLightMuted: "#B2C0D0",
         },
       },
       boxShadow: {
-        "jade-glow": "0 0 25px -4px rgba(97, 220, 196, 0.22)",
-        "jade-glow-lg": "0 0 50px -10px rgba(97, 220, 196, 0.3)",
-        "citron-glow": "0 0 25px -4px rgba(216, 231, 138, 0.22)",
-        "card-jade": "0 4px 20px -2px rgba(0, 0, 0, 0.75), 0 0 1px 1px rgba(36, 52, 55, 0.65)",
-        "glass-inner": "inset 0 1px 1px 0 rgba(97, 220, 196, 0.13)",
+        "jade-glow": "0 0 22px -5px rgba(67, 199, 232, 0.2)",
+        "jade-glow-lg": "0 0 44px -12px rgba(67, 199, 232, 0.24)",
+        "citron-glow": "0 0 22px -5px rgba(115, 151, 245, 0.2)",
+        "card-jade": "0 8px 26px -18px rgba(0, 0, 0, 0.85), 0 0 1px 1px rgba(43, 58, 77, 0.7)",
+        "glass-inner": "inset 0 1px 1px 0 rgba(67, 199, 232, 0.1)",
       },
       animation: {
         "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
