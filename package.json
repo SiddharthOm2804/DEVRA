@@ -21,12 +21,9 @@
     "build:client": "npm --prefix client run build",
     "start": "npm --prefix server start",
     "test": "npm --prefix server test",
-    "test:e2e": "playwright test",
-    "test:e2e:report": "playwright show-report",
     "install:all": "npm install"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.0",
     "concurrently": "^9.1.2"
   },
   "keywords": [
