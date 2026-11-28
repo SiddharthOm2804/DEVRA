@@ -89,8 +89,8 @@ export const MOCK_REPOSITORIES = [
   },
   {
     id: "repo-4",
-    name: "devra-vscode",
-    description: "VS Code extension providing inline AI code reviews, refactoring, and conversational chat.",
+    name: "devra-analysis",
+    description: "AST code analysis module providing inline AI code reviews, refactoring, and conversational chat.",
     language: "TypeScript",
     languageColor: "#3178c6",
     stars: 1980,
@@ -265,8 +265,8 @@ export const MOCK_ACTIVITY = [
   {
     id: "act-4",
     type: "extension",
-    title: "VS Code Session Paired",
-    description: "Alex Kumar connected VS Code extension workspace to devra-core.",
+    title: "Repository Analysis Completed",
+    description: "Full AST spatial graph and vector embeddings generated for devra-core.",
     timestamp: "4h ago",
     user: "Alex Kumar",
     badge: "Active",

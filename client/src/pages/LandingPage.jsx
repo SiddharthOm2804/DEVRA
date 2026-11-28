@@ -212,7 +212,7 @@ export const requireAuth = (req, res, next) => {
                     <div className="flex items-center gap-1.5 pt-1">
                       <span
                         className={`w-2.5 h-2.5 rounded-full ${
-                          serverHealth.status === "ok" ? "bg-abyssal-jade animate-pulse" : "bg-amber-500"
+                          serverHealth.status === "ok" ? "bg-emerald-400 animate-pulse" : "bg-amber-500"
                         }`}
                       />
                       <span className="text-xs font-mono font-medium text-abyssal-secondary">
@@ -266,11 +266,11 @@ export const requireAuth = (req, res, next) => {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 text-abyssal-secondary text-sm font-mono">
               <span className="flex items-center gap-2 hover:text-abyssal-ivory transition-colors">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#55D6BE]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#3178C6]" />
                 TypeScript
               </span>
               <span className="flex items-center gap-2 hover:text-abyssal-ivory transition-colors">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#D5E56B]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#00ADD8]" />
                 Go
               </span>
               <span className="flex items-center gap-2 hover:text-abyssal-ivory transition-colors">
@@ -282,7 +282,7 @@ export const requireAuth = (req, res, next) => {
                 Rust
               </span>
               <span className="flex items-center gap-2 hover:text-abyssal-ivory transition-colors">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#55D6BE]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#61DAFB]" />
                 React 19
               </span>
               <span className="flex items-center gap-2 hover:text-abyssal-ivory transition-colors">
@@ -367,16 +367,16 @@ export const requireAuth = (req, res, next) => {
 
             <Card hover dark className="space-y-4">
               <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400">
-                <Terminal className="w-5 h-5" />
+                <Code2 className="w-5 h-5" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="text-base font-bold text-abyssal-ivory">VS Code Extension</h3>
+                <h3 className="text-base font-bold text-abyssal-ivory">AST Codebase Intelligence</h3>
                 <p className="text-xs text-abyssal-secondary leading-relaxed">
-                  Native editor extension connecting your IDE directly to Devra’s cluster for inline diagnostics, side-by-side diffs, and chat.
+                  Deep structural AST parsing extracting symbol call graphs, exports, imports, and entry points with zero manual setup.
                 </p>
               </div>
-              <Link to="/settings" className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-abyssal-ivory font-mono font-medium">
-                <span>Extension setup</span>
+              <Link to="/repositories" className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-abyssal-ivory font-mono font-medium">
+                <span>Explore Architecture</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </Card>
@@ -594,30 +594,30 @@ export const requireAuth = (req, res, next) => {
         </section>
 
         {/* ==================================================
-            8. VS CODE EXTENSION & AUTONOMOUS AGENT MODE
+            8. CODEBASE EXPLORER & AUTONOMOUS AGENT MODE
             ================================================== */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 border-t border-abyssal-border">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Left: VS Code Extension Card */}
+            {/* Left: 3D Codebase Explorer Card */}
             <div className="p-6 sm:p-8 rounded-2xl border border-abyssal-border bg-abyssal-card space-y-5 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                  <Terminal className="w-5 h-5" />
+                  <Layers className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-abyssal-ivory">VS Code Native Extension</h3>
+                <h3 className="text-xl font-bold text-abyssal-ivory">Interactive 3D Codebase Explorer</h3>
                 <p className="text-xs sm:text-sm text-abyssal-secondary leading-relaxed">
-                  Bring Devra directly into your developer environment. Includes instant command palette actions,
-                  context menu review triggers, side-by-side git diff comparisons, and a dedicated sidebar assistant.
+                  Navigate through full abstract syntax trees, module dependency clusters, and hot paths in real-time
+                  WebGL. Inspect function definitions and spatial architectural relations instantly.
                 </p>
                 <div className="pt-2 flex flex-wrap gap-2 text-xs font-mono text-abyssal-muted">
-                  <span className="px-2 py-1 rounded bg-abyssal-surface border border-abyssal-border text-abyssal-secondary">Inline Diagnostics</span>
-                  <span className="px-2 py-1 rounded bg-abyssal-surface border border-abyssal-border text-abyssal-secondary">F5 Extension Debug</span>
-                  <span className="px-2 py-1 rounded bg-abyssal-surface border border-abyssal-border text-abyssal-secondary">Side-by-Side Diffs</span>
+                  <span className="px-2 py-1 rounded bg-abyssal-surface border border-abyssal-border text-abyssal-secondary">WebGL Graph Engine</span>
+                  <span className="px-2 py-1 rounded bg-abyssal-surface border border-abyssal-border text-abyssal-secondary">LOD Caching</span>
+                  <span className="px-2 py-1 rounded bg-abyssal-surface border border-abyssal-border text-abyssal-secondary">AST Hierarchy</span>
                 </div>
               </div>
-              <Link to="/settings">
+              <Link to="/repositories">
                 <Button variant="secondary" size="sm" icon={ExternalLink}>
-                  View Extension Guide
+                  Explore Repositories
                 </Button>
               </Link>
             </div>

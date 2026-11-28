@@ -34,7 +34,7 @@ export default function SettingsPage() {
   const [strictness, setStrictness] = useState("standard");
 
   const [apiKeys, setApiKeys] = useState([
-    { id: "key-1", name: "VS Code Extension Token", key: "dp_live_948f2038b7201948", created: "2 weeks ago" },
+    { id: "key-1", name: "CI/CD Deployment Token", key: "dp_live_948f2038b7201948", created: "2 weeks ago" },
     { id: "key-2", name: "CI/CD Webhook Worker", key: "dp_live_1049b81920ac3991", created: "Yesterday" }
   ]);
 
@@ -66,7 +66,7 @@ export default function SettingsPage() {
   const tabs = [
     { id: "general", label: "General & Profile", icon: User },
     { id: "ai", label: "AI Engine Configuration", icon: Cpu },
-    { id: "keys", label: "API Keys & Extension", icon: Key },
+    { id: "keys", label: "API Keys & Access Tokens", icon: Key },
     { id: "notifications", label: "Webhooks & Alerts", icon: Bell }
   ];
 
@@ -82,7 +82,7 @@ export default function SettingsPage() {
             </h1>
           </div>
           <p className="text-xs text-slate-500">
-            Configure organization preferences, AI review models, and extension bridge tokens
+            Configure organization preferences, AI review models, and developer access tokens
           </p>
         </div>
 
@@ -260,10 +260,10 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                API Tokens &amp; VS Code Bridge
+                API Tokens &amp; Developer Access
               </h2>
               <p className="text-xs text-slate-500">
-                Use these tokens to connect the VS Code extension or CI/CD pipelines
+                Use these tokens to integrate CI/CD pipelines, webhooks, or programmatic API queries
               </p>
             </div>
             <Button onClick={handleCreateKey} variant="secondary" size="sm" icon={Plus}>

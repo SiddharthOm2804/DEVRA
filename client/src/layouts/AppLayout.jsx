@@ -109,9 +109,9 @@ export default function AppLayout({ children }) {
   };
 
   return (
-    <div className="min-h-dvh bg-abyssal-dark text-abyssal-ivory flex flex-col antialiased">
+    <div className="dark min-h-dvh bg-abyssal-dark text-abyssal-ivory flex flex-col antialiased">
       {/* Top Professional Dark Navbar */}
-      <header className="h-14 border-b border-abyssal-border bg-abyssal-dark/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 select-none shadow-sm">
+      <header className="h-14 border-b border-abyssal-border bg-abyssal-card/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 select-none shadow-sm">
         {/* Left: Brand & Repo Selector */}
         <div className="flex items-center gap-4">
           <button
@@ -195,8 +195,8 @@ export default function AppLayout({ children }) {
         <div className="flex items-center gap-3">
           {/* Live Node Link Indicator */}
           <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-abyssal-card border border-abyssal-border text-xs font-mono">
-            <span className="w-2 h-2 rounded-full bg-abyssal-jade animate-pulse"></span>
-            <span className="text-abyssal-secondary text-[11px]">RAG Vector: Ready</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span className="text-emerald-400 text-[11px]">RAG Vector: Ready</span>
           </div>
 
           {/* User Profile Dropdown */}
@@ -254,7 +254,7 @@ export default function AppLayout({ children }) {
       {/* Main Workspace Body */}
       <div className="flex-1 min-h-0 flex overflow-hidden">
         {/* Desktop Abyssal Sidebar Navigation */}
-        <aside className="w-56 border-r border-abyssal-border bg-abyssal-dark p-3 hidden md:flex flex-col justify-between select-none">
+        <aside className="w-56 border-r border-abyssal-border bg-abyssal-card p-3 hidden md:flex flex-col justify-between select-none">
           <div className="space-y-1">
             <div className="px-3 py-2 text-[10px] font-mono uppercase tracking-wider text-abyssal-muted font-semibold">
               Workspace
@@ -288,17 +288,17 @@ export default function AppLayout({ children }) {
             })}
           </div>
 
-          {/* Bottom Extension & Infrastructure Telemetry */}
+          {/* Bottom Infrastructure & AI Status */}
           <div className="p-3 rounded-xl bg-abyssal-card border border-abyssal-border space-y-2">
             <div className="flex items-center justify-between text-[11px] font-mono">
-              <span className="text-abyssal-secondary">VS Code Daemon</span>
+              <span className="text-abyssal-secondary">OpenRouter AI</span>
               <span className="text-abyssal-citron flex items-center gap-1 font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-abyssal-citron animate-pulse"></span>
-                v0.1.0
+                Online
               </span>
             </div>
             <p className="text-[10px] text-abyssal-muted leading-tight">
-              AST spatial indexing synchronized with local server.
+              Gemini 2.5 Flash semantic review &amp; vector intelligence active.
             </p>
           </div>
         </aside>
@@ -320,7 +320,7 @@ export default function AppLayout({ children }) {
               <motion.nav
                 id="workspace-mobile-navigation"
                 aria-label="Workspace navigation"
-                className="md:hidden fixed inset-x-0 top-14 z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto bg-abyssal-dark p-4 flex flex-col space-y-2 border-b border-abyssal-border shadow-2xl"
+                className="md:hidden fixed inset-x-0 top-14 z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto bg-abyssal-card p-4 flex flex-col space-y-2 border-b border-abyssal-border shadow-2xl"
                 initial={{ opacity: 0, y: -12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
