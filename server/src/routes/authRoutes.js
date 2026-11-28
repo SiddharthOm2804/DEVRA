@@ -11,6 +11,8 @@ import {
   updateUserRole,
   forgotPassword,
   resetPassword,
+  getSecurityQuestion,
+  resetPasswordWithSecurityQuestion,
   exchangeTicket,
   createStreamTicket
 } from "../controllers/authController.js";
@@ -25,6 +27,8 @@ router.post("/register", authLimiter, requireDB, register);
 router.post("/login", authLimiter, requireDB, login);
 router.post("/forgot-password", authLimiter, requireDB, forgotPassword);
 router.post("/reset-password/:token", authLimiter, requireDB, resetPassword);
+router.post("/security-question", authLimiter, requireDB, getSecurityQuestion);
+router.post("/reset-password-security-question", authLimiter, requireDB, resetPasswordWithSecurityQuestion);
 router.post("/exchange-ticket", authLimiter, exchangeTicket);
 router.post("/stream-ticket", protect, createStreamTicket);
 router.get("/me", protect, getMe);

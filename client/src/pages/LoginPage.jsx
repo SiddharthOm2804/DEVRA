@@ -35,6 +35,11 @@ export default function LoginPage() {
   const [forgotSubmitting, setForgotSubmitting] = useState(false);
   const [forgotSuccessMsg, setForgotSuccessMsg] = useState(null);
   const [forgotErrorMsg, setForgotErrorMsg] = useState(null);
+  const [securityQuestion, setSecurityQuestion] = useState(null);
+  const [securityAnswer, setSecurityAnswer] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [fetchingQuestion, setFetchingQuestion] = useState(false);
 
   const { login, isAuthenticated, error, clearError } = useAuth();
   const navigate = useNavigate();
@@ -75,6 +80,76 @@ export default function LoginPage() {
     }
   };
 
+  const handleCheckSecurityQuestion = async () => {
+    if (!forgotEmail.trim()) {
+      setForgotErrorMsg("Please enter your account email first.");
+      return;
+    }
+    setForgotErrorMsg(null);
+    setFetchingQuestion(true);
+    try {
+      const res = await authApi.getSecurityQuestion(forgotEmail.trim());
+      if (res.success && res.securityQuestion) {
+        setSecurityQuestion(res.securityQuestion);
+      } else {
+        setForgotErrorMsg("No security question found for this account.");
+      }
+    } catch (err) {
+      setForgotErrorMsg(err.response?.data?.message || "No security question configured for this account.");
+    } finally {
+      setFetchingQuestion(false);
+    }
+  };
+
+  const handleResetWithSecurityQuestion = async (e) => {
+    e.preventDefault();
+    setForgotErrorMsg(null);
+    setForgotSuccessMsg(null);
+
+    if (!securityAnswer.trim()) {
+      setForgotErrorMsg("Please provide the answer to your security question.");
+      return;
+    }
+
+    if (!newPassword || newPassword.length < 6) {
+      setForgotErrorMsg("New password must be at least 6 characters long.");
+      return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      setForgotErrorMsg("Passwords do not match.");
+      return;
+    }
+
+    setForgotSubmitting(true);
+    try {
+      const res = await authApi.resetPasswordWithSecurityQuestion({
+        email: forgotEmail.trim(),
+        securityAnswer: securityAnswer.trim(),
+        newPassword
+      });
+
+      if (res.success) {
+        setForgotSuccessMsg("Password reset successfully! Redirecting to dashboard...");
+        if (res.token) {
+          localStorage.setItem("devra_token", res.token);
+          if (res.user) {
+            localStorage.setItem("devra_user", JSON.stringify(res.user));
+          }
+        }
+        setTimeout(() => {
+          navigate("/dashboard");
+        }, 1500);
+      } else {
+        setForgotErrorMsg(res.message || "Failed to reset password.");
+      }
+    } catch (err) {
+      setForgotErrorMsg(err.response?.data?.message || "Incorrect security answer or reset failure.");
+    } finally {
+      setForgotSubmitting(false);
+    }
+  };
+
   const handleForgotPasswordSubmit = async (e) => {
     e.preventDefault();
     setForgotErrorMsg(null);
@@ -99,7 +174,7 @@ export default function LoginPage() {
   const displayError = localError || error;
 
   return (
-    <div className="min-h-screen bg-[#080B11] text-slate-100 flex flex-col lg:flex-row antialiased">
+    <div className="min-h-screen bg-abyssal-dark text-slate-100 flex flex-col lg:flex-row antialiased">
       {/* ======================================================== */}
       {/* LEFT COLUMN: Premium Devra Branding & Visual             */}
       {/* ======================================================== */}
@@ -342,15 +417,21 @@ export default function LoginPage() {
                 <div className="flex items-center justify-between pb-2 border-b border-abyssal-border">
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-abyssal-ivory font-sans">
-                      Reset Your Password
+                      Recover Your Account
                     </h3>
                     <p className="text-xs text-abyssal-secondary font-sans">
-                      Enter your account email to receive a secure recovery link.
+                      Answer your secret security question to immediately reset your password.
                     </p>
                   </div>
                   <button
                     type="button"
-                    onClick={() => setShowForgotModal(false)}
+                    onClick={() => {
+                      setShowForgotModal(false);
+                      setSecurityQuestion(null);
+                      setSecurityAnswer("");
+                      setNewPassword("");
+                      setConfirmNewPassword("");
+                    }}
                     className="text-abyssal-muted hover:text-abyssal-ivory text-sm font-semibold p-1"
                   >
                     &times;
@@ -372,8 +453,91 @@ export default function LoginPage() {
                       Close
                     </Button>
                   </div>
+                ) : securityQuestion ? (
+                  /* Step 2: Answer Security Question & Reset Password */
+                  <form onSubmit={handleResetWithSecurityQuestion} className="space-y-4">
+                    {forgotErrorMsg && (
+                      <div className="p-3 rounded-xl bg-rose-950/40 border border-abyssal-error/40 text-xs text-rose-300 flex items-start gap-2 font-sans">
+                        <AlertCircle className="w-4 h-4 text-abyssal-error shrink-0 mt-0.5" />
+                        <span>{forgotErrorMsg}</span>
+                      </div>
+                    )}
+
+                    <div className="p-3 rounded-xl bg-abyssal-surface border border-abyssal-border space-y-1">
+                      <span className="text-[10px] uppercase font-mono text-abyssal-jade font-semibold">
+                        Your Security Question:
+                      </span>
+                      <p className="text-xs font-medium text-abyssal-ivory font-sans">
+                        {securityQuestion}
+                      </p>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-abyssal-secondary font-sans">
+                        Your Security Answer
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={securityAnswer}
+                        onChange={(e) => setSecurityAnswer(e.target.value)}
+                        placeholder="Enter the secret answer you saved"
+                        className="w-full px-3.5 py-2 rounded-lg bg-abyssal-surface border border-abyssal-border text-sm text-abyssal-ivory focus:outline-none focus:border-abyssal-jade font-sans"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-abyssal-secondary font-sans">
+                        New Password (min. 6 characters)
+                      </label>
+                      <input
+                        type="password"
+                        required
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="w-full px-3.5 py-2 rounded-lg bg-abyssal-surface border border-abyssal-border text-sm text-abyssal-ivory focus:outline-none focus:border-abyssal-jade font-mono"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-abyssal-secondary font-sans">
+                        Confirm New Password
+                      </label>
+                      <input
+                        type="password"
+                        required
+                        value={confirmNewPassword}
+                        onChange={(e) => setConfirmNewPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="w-full px-3.5 py-2 rounded-lg bg-abyssal-surface border border-abyssal-border text-sm text-abyssal-ivory focus:outline-none focus:border-abyssal-jade font-mono"
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-2 pt-2">
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="md"
+                        className="flex-1 text-xs"
+                        onClick={() => setSecurityQuestion(null)}
+                      >
+                        Back
+                      </Button>
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        size="md"
+                        isLoading={forgotSubmitting}
+                        className="flex-1 text-xs font-semibold"
+                      >
+                        Reset &amp; Sign In
+                      </Button>
+                    </div>
+                  </form>
                 ) : (
-                  <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
+                  /* Step 1: Enter Email to Find Security Question */
+                  <div className="space-y-4">
                     {forgotErrorMsg && (
                       <div className="p-3 rounded-xl bg-rose-950/40 border border-abyssal-error/40 text-xs text-rose-300 flex items-start gap-2 font-sans">
                         <AlertCircle className="w-4 h-4 text-abyssal-error shrink-0 mt-0.5" />
@@ -396,27 +560,37 @@ export default function LoginPage() {
                       />
                     </div>
 
-                    <div className="flex items-center gap-2 pt-2">
+                    <div className="space-y-2 pt-2">
+                      <Button
+                        type="button"
+                        variant="primary"
+                        size="md"
+                        isLoading={fetchingQuestion}
+                        onClick={handleCheckSecurityQuestion}
+                        className="w-full text-xs font-semibold"
+                        icon={ArrowRight}
+                      >
+                        Verify Security Question
+                      </Button>
+
+                      <div className="relative flex py-1 items-center">
+                        <div className="flex-grow border-t border-abyssal-border"></div>
+                        <span className="flex-shrink mx-2 text-[10px] text-abyssal-muted uppercase font-mono">Or send email link</span>
+                        <div className="flex-grow border-t border-abyssal-border"></div>
+                      </div>
+
                       <Button
                         type="button"
                         variant="secondary"
-                        size="md"
-                        className="flex-1 text-xs"
-                        onClick={() => setShowForgotModal(false)}
-                      >
-                        Cancel
-                      </Button>
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        size="md"
+                        size="sm"
                         isLoading={forgotSubmitting}
-                        className="flex-1 text-xs font-semibold"
+                        onClick={handleForgotPasswordSubmit}
+                        className="w-full text-xs"
                       >
-                        Send Instructions
+                        Send Reset Link via Email
                       </Button>
                     </div>
-                  </form>
+                  </div>
                 )}
               </div>
             </div>

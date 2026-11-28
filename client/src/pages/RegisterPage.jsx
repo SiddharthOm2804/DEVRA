@@ -29,6 +29,8 @@ export default function RegisterPage() {
   const [org, setOrg] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [securityQuestion, setSecurityQuestion] = useState("What was your first childhood pet's name?");
+  const [securityAnswer, setSecurityAnswer] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [localError, setLocalError] = useState(null);
 
@@ -65,12 +67,19 @@ export default function RegisterPage() {
       return;
     }
 
+    if (!securityAnswer.trim()) {
+      setLocalError("Please provide an answer to your security question for account recovery.");
+      return;
+    }
+
     setSubmitting(true);
     const res = await register({
       name: trimmedName,
       email: trimmedEmail,
       organization: org.trim() || "Devra Engineering",
-      password
+      password,
+      securityQuestion,
+      securityAnswer: securityAnswer.trim()
     });
     setSubmitting(false);
 
@@ -259,6 +268,44 @@ export default function RegisterPage() {
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
+                </div>
+              </div>
+
+              {/* Security Question for Password Recovery */}
+              <div className="pt-2 border-t border-abyssal-border/60 space-y-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-abyssal-secondary flex items-center gap-1.5 font-sans">
+                    <ShieldCheck className="w-3.5 h-3.5 text-abyssal-jade" />
+                    <span>Security Question (For Password Recovery)</span>
+                  </label>
+                  <select
+                    value={securityQuestion}
+                    onChange={(e) => setSecurityQuestion(e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg bg-abyssal-surface border border-abyssal-border text-xs text-abyssal-ivory focus:outline-none focus:border-abyssal-jade font-sans transition-colors"
+                  >
+                    <option value="What was your first childhood pet's name?">What was your first childhood pet's name?</option>
+                    <option value="What was the name of your first elementary school?">What was the name of your first elementary school?</option>
+                    <option value="In what city or town was your first job?">In what city or town was your first job?</option>
+                    <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                    <option value="What was the model of your first car or vehicle?">What was the model of your first car or vehicle?</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-abyssal-secondary font-sans">
+                    Security Answer
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={securityAnswer}
+                    onChange={(e) => setSecurityAnswer(e.target.value)}
+                    placeholder="Your secret answer (case-insensitive)"
+                    className="w-full px-3.5 py-2 rounded-lg bg-abyssal-surface border border-abyssal-border text-xs text-abyssal-ivory placeholder-abyssal-muted focus:outline-none focus:border-abyssal-jade font-sans transition-colors"
+                  />
+                  <p className="text-[10px] text-abyssal-muted font-sans">
+                    Used to safely recover your account if you ever forget your password.
+                  </p>
                 </div>
               </div>
 

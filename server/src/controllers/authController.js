@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import bcrypt from "bcryptjs";
 import User from "../models/User.js";
 import { generateToken } from "../utils/jwt.js";
 import { config } from "../config/env.js";
@@ -57,7 +58,7 @@ const createGithubOAuthState = ({ mode, redirect, userId }) => encodeGithubOAuth
  */
 export const register = async (req, res, next) => {
   try {
-    const { name, email, password, organization } = req.body;
+    const { name, email, password, organization, securityQuestion, securityAnswer } = req.body;
 
     // 1. Validation: Required fields
     if (typeof name !== "string" || !name.trim() || typeof email !== "string" || !email.trim() || typeof password !== "string") {
@@ -94,13 +95,23 @@ export const register = async (req, res, next) => {
       });
     }
 
+    let hashedSecurityAnswer = null;
+    if (typeof securityAnswer === "string" && securityAnswer.trim()) {
+      const salt = await bcrypt.genSalt(10);
+      hashedSecurityAnswer = await bcrypt.hash(securityAnswer.trim().toLowerCase(), salt);
+    }
+
     const user = await User.create({
       name: name.trim(),
       email: normalizedEmail,
       password,
       organization: typeof organization === "string" && organization.trim()
         ? organization.trim()
-        : "Devra Engineering"
+        : "Devra Engineering",
+      securityQuestion: typeof securityQuestion === "string" && securityQuestion.trim()
+        ? securityQuestion.trim()
+        : null,
+      securityAnswer: hashedSecurityAnswer
     });
 
     const token = generateToken({ id: user._id, email: user.email, role: user.role });
@@ -596,6 +607,102 @@ export const resetPassword = async (req, res, next) => {
       success: true,
       message: "Password reset successful. You are now logged in.",
       token: authToken,
+      user
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * @route   POST /api/auth/security-question
+ * @desc    Get the security question registered for an email (without leaking sensitive data)
+ * @access  Public
+ */
+export const getSecurityQuestion = async (req, res, next) => {
+  try {
+    const { email } = req.body;
+    if (!email || typeof email !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "Email address is required."
+      });
+    }
+
+    const user = await User.findOne({ email: email.toLowerCase().trim() });
+    if (!user || !user.securityQuestion) {
+      return res.status(404).json({
+        success: false,
+        message: "No security question configured for this account. Please use standard email reset or contact support."
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      securityQuestion: user.securityQuestion
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * @route   POST /api/auth/reset-password-security-question
+ * @desc    Reset password directly using verified security question answer
+ * @access  Public
+ */
+export const resetPasswordWithSecurityQuestion = async (req, res, next) => {
+  try {
+    const { email, securityAnswer, newPassword } = req.body;
+
+    if (!email || !securityAnswer || !newPassword) {
+      return res.status(400).json({
+        success: false,
+        message: "Email, security answer, and new password are required."
+      });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: "New password must be at least 6 characters long."
+      });
+    }
+
+    const user = await User.findOne({ email: email.toLowerCase().trim() }).select("+securityAnswer");
+    if (!user || !user.securityAnswer) {
+      return res.status(400).json({
+        success: false,
+        message: "Security question recovery is not available for this account."
+      });
+    }
+
+    // Verify security answer using bcrypt
+    const isAnswerCorrect = await user.compareSecurityAnswer(securityAnswer);
+    if (!isAnswerCorrect) {
+      return res.status(400).json({
+        success: false,
+        message: "Incorrect answer to security question. Please try again."
+      });
+    }
+
+    // Update password
+    user.password = newPassword;
+    user.resetPasswordToken = null;
+    user.resetPasswordExpire = null;
+    await user.save();
+
+    // Generate authenticated token
+    const token = generateToken({
+      id: user._id,
+      email: user.email,
+      role: user.role
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Password reset successfully! You are now logged in.",
+      token,
       user
     });
   } catch (error) {

@@ -69,6 +69,17 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: false
     },
+    // Security Question & Answer (for self-service password recovery)
+    securityQuestion: {
+      type: String,
+      default: null,
+      trim: true
+    },
+    securityAnswer: {
+      type: String,
+      default: null,
+      select: false // Never return hashed answer in queries by default
+    },
     // Password Reset Token & Expiry
     resetPasswordToken: {
       type: String,
@@ -99,6 +110,13 @@ userSchema.pre("save", async function (next) {
 // Method: Compare entered password with hashed password
 userSchema.methods.comparePassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
+};
+
+// Method: Compare entered security answer with stored hashed answer
+userSchema.methods.compareSecurityAnswer = async function (enteredAnswer) {
+  if (!this.securityAnswer || !enteredAnswer) return false;
+  const normalized = enteredAnswer.trim().toLowerCase();
+  return await bcrypt.compare(normalized, this.securityAnswer);
 };
 
 // Method: Remove password & GitHub access token from JSON serialization

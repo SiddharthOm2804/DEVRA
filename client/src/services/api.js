@@ -75,6 +75,14 @@ export const authApi = {
     const response = await apiClient.post(`/api/auth/reset-password/${token}`, { password });
     return response.data;
   },
+  getSecurityQuestion: async (email) => {
+    const response = await apiClient.post("/api/auth/security-question", { email });
+    return response.data;
+  },
+  resetPasswordWithSecurityQuestion: async (payload) => {
+    const response = await apiClient.post("/api/auth/reset-password-security-question", payload);
+    return response.data;
+  },
   exchangeTicket: async (ticket) => {
     const response = await apiClient.post("/api/auth/exchange-ticket", { ticket });
     return response.data;
