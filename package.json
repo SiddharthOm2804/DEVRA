@@ -6,7 +6,6 @@
   "workspaces": [
     "client",
     "server",
-    "extension",
     "shared"
   ],
   "scripts": {
@@ -17,11 +16,9 @@
     "docker:down": "docker compose down",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
-    "dev:extension": "npm --prefix extension run watch",
-    "build": "npm run build:server && npm run build:client && npm run build:extension",
+    "build": "npm run build:server && npm run build:client",
     "build:server": "echo \"Server ready (no build step required for Node.js)\"",
     "build:client": "npm --prefix client run build",
-    "build:extension": "npm --prefix extension run compile",
     "start": "npm --prefix server start",
     "test": "npm --prefix server test",
     "test:e2e": "playwright test",
