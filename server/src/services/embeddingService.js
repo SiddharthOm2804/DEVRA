@@ -165,8 +165,12 @@ export async function generateEmbedding(text = "") {
   try {
     if (provider === "openai") {
       return await getOpenAIEmbedding(text);
-    } else {
+    } else if (provider === "gemini") {
       return await getGeminiEmbedding(text);
+    } else {
+      // For OpenRouter or any custom provider without a dedicated embedding endpoint,
+      // use the high-performance deterministic semantic vectorizer
+      return generateDeterministicEmbedding(text);
     }
   } catch (err) {
     // Graceful fallback to deterministic semantic vectorizer

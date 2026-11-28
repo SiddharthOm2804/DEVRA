@@ -201,6 +201,45 @@ Provide an accurate, technical answer citing the exact source files and line ran
 }
 
 /**
+ * Call OpenRouter / OpenAI-compatible API for chat response with RAG context
+ */
+async function callOpenRouterChat(question, contextString, recentMessages) {
+  const apiKey = config.ai.apiKey;
+  const model = config.ai.model || "google/gemini-2.5-flash";
+  const baseUrl = config.ai.baseUrl || "https://openrouter.ai/api/v1";
+  const url = `${baseUrl.replace(/\/+$/, "")}/chat/completions`;
+
+  const messages = [
+    { role: "system", content: `${SYSTEM_CHAT_PROMPT}\n\n=== RETRIEVED CODEBASE CONTEXT ===\n${contextString}` }
+  ];
+
+  recentMessages.slice(-6).forEach((m) => {
+    messages.push({ role: m.role, content: m.content });
+  });
+
+  messages.push({ role: "user", content: question });
+
+  const response = await axios.post(
+    url,
+    {
+      model,
+      messages,
+      temperature: 0.2
+    },
+    {
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "HTTP-Referer": "https://devra.ai",
+        "X-Title": "Devra AI Platform"
+      },
+      timeout: 30000
+    }
+  );
+
+  return response.data?.choices?.[0]?.message?.content;
+}
+
+/**
  * Call OpenAI API for chat response with RAG context
  */
 async function callOpenAIChat(question, contextString, recentMessages) {
@@ -313,8 +352,10 @@ export const sendMessage = async (req, res, next) => {
     try {
       if (provider === "openai") {
         assistantReply = await callOpenAIChat(message, contextString, chat.messages);
-      } else {
+      } else if (provider === "gemini") {
         assistantReply = await callGeminiChat(message, contextString, chat.messages);
+      } else {
+        assistantReply = await callOpenRouterChat(message, contextString, chat.messages);
       }
     } catch (aiErr) {
       console.warn(`[Codebase Chat] Remote AI error: ${aiErr.message}`);

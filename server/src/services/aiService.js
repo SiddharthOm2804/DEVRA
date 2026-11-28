@@ -426,6 +426,46 @@ async function callGemini(code, language, context) {
 }
 
 /**
+ * Call OpenRouter / OpenAI-compatible API via HTTP
+ */
+async function callOpenRouter(code, language, context) {
+  const apiKey = config.ai.apiKey;
+  const model = config.ai.model || "google/gemini-2.5-flash";
+  const baseUrl = config.ai.baseUrl || "https://openrouter.ai/api/v1";
+  const url = `${baseUrl.replace(/\/+$/, "")}/chat/completions`;
+
+  const userPrompt = `Review the following ${language} code:\n\n${context ? `Context: ${context}\n\n` : ""}Code:\n\`\`\`${language}\n${code}\n\`\`\``;
+
+  const response = await axios.post(
+    url,
+    {
+      model,
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        { role: "user", content: userPrompt }
+      ],
+      temperature: config.ai.temperature || 0.2,
+      response_format: { type: "json_object" }
+    },
+    {
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "HTTP-Referer": "https://devra.ai",
+        "X-Title": "Devra AI Platform"
+      },
+      timeout: 30000
+    }
+  );
+
+  const content = response.data?.choices?.[0]?.message?.content;
+  if (!content) {
+    throw new Error("Empty response from OpenRouter API.");
+  }
+
+  return extractAndParseJSON(content);
+}
+
+/**
  * Call OpenAI API via HTTP
  */
 async function callOpenAI(code, language, context) {
@@ -490,9 +530,11 @@ export async function reviewCode({
     let rawReview;
     if (provider === "openai") {
       rawReview = await callOpenAI(code, language, context);
-    } else {
-      // Default to Gemini
+    } else if (provider === "gemini") {
       rawReview = await callGemini(code, language, context);
+    } else {
+      // Default to OpenRouter (or any OpenAI-compatible provider)
+      rawReview = await callOpenRouter(code, language, context);
     }
 
     // Validate and sanitize the AI response strictly before returning

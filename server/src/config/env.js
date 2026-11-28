@@ -55,9 +55,10 @@ export const config = {
     webhookSecret: process.env.GITHUB_WEBHOOK_SECRET || (process.env.NODE_ENV === "production" ? "" : "dev_webhook_secret_local_only")
   },
   ai: {
-    provider: process.env.AI_PROVIDER || "gemini",
-    apiKey: process.env.AI_API_KEY || process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || "",
-    model: process.env.AI_MODEL || "gemini-1.5-pro",
+    provider: (process.env.AI_PROVIDER || "openrouter").toLowerCase(),
+    apiKey: process.env.AI_API_KEY || process.env.OPENROUTER_API_KEY || process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || "",
+    model: process.env.AI_MODEL || (process.env.AI_PROVIDER === "openai" ? "gpt-4o-mini" : process.env.AI_PROVIDER === "gemini" ? "gemini-1.5-pro" : "google/gemini-2.5-flash"),
+    baseUrl: process.env.AI_BASE_URL || (process.env.AI_PROVIDER === "openai" ? "https://api.openai.com/v1" : "https://openrouter.ai/api/v1"),
     maxTokens: parseInt(process.env.AI_MAX_TOKENS || "4096", 10),
     temperature: parseFloat(process.env.AI_TEMPERATURE || "0.2")
   },
