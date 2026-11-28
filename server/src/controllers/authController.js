@@ -326,6 +326,7 @@ export const handleGithubCallback = async (req, res, next) => {
 
       user.githubId = ghProfile.id;
       user.githubUsername = ghProfile.username;
+      user.githubEmail = ghProfile.email ? ghProfile.email.toLowerCase() : null;
       user.githubAvatar = ghProfile.avatarUrl;
       user.githubAccessToken = accessToken;
       user.isGithubConnected = true;
@@ -345,6 +346,7 @@ export const handleGithubCallback = async (req, res, next) => {
     if (user) {
       user.githubId = ghProfile.id;
       user.githubUsername = ghProfile.username;
+      user.githubEmail = ghProfile.email ? ghProfile.email.toLowerCase() : user.githubEmail;
       user.githubAvatar = ghProfile.avatarUrl;
       user.githubAccessToken = accessToken;
       user.isGithubConnected = true;
@@ -365,6 +367,7 @@ export const handleGithubCallback = async (req, res, next) => {
         avatar: ghProfile.avatarUrl,
         githubId: ghProfile.id,
         githubUsername: ghProfile.username,
+        githubEmail: ghProfile.email ? ghProfile.email.toLowerCase() : generatedEmail,
         githubAvatar: ghProfile.avatarUrl,
         githubAccessToken: accessToken,
         isGithubConnected: true

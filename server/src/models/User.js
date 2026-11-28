@@ -50,6 +50,12 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: null
     },
+    githubEmail: {
+      type: String,
+      default: null,
+      lowercase: true,
+      trim: true
+    },
     githubAvatar: {
       type: String,
       default: null

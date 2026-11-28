@@ -27,15 +27,50 @@ export const generateReview = async (req, res, next) => {
 
     let repoDoc = null;
     if (repositoryId) {
-      repoDoc = await Repository.findOne({
-        _id: repositoryId,
-        userId: req.user._id
-      });
+      repoDoc = await Repository.findOne({ _id: repositoryId });
       if (!repoDoc) {
         return res.status(404).json({
           success: false,
           message: "Repository not found or unavailable."
         });
+      }
+
+      // Email & GitHub Repository Ownership Verification:
+      // 1. Verify if user has connected GitHub
+      const user = req.user;
+      const isOwner = repoDoc.userId.toString() === user._id.toString();
+      const isAdmin = user.role === "admin";
+
+      if (!isAdmin && !isOwner) {
+        return res.status(403).json({
+          success: false,
+          code: "REPO_OWNERSHIP_MISMATCH",
+          message: "Access Denied: You can only run AI reviews on repositories you own or import."
+        });
+      }
+
+      // 2. If repository was imported from GitHub, verify matching GitHub account email / identity
+      if (repoDoc.githubId && !isAdmin) {
+        if (!user.isGithubConnected) {
+          return res.status(403).json({
+            success: false,
+            code: "GITHUB_NOT_CONNECTED",
+            message: "Access Denied: Please connect your GitHub account matching your login email to review this GitHub repository."
+          });
+        }
+
+        // If githubEmail is recorded, check if it matches login email
+        if (user.githubEmail && user.email) {
+          const userLoginEmail = user.email.toLowerCase().trim();
+          const userGhEmail = user.githubEmail.toLowerCase().trim();
+          if (userLoginEmail !== userGhEmail) {
+            return res.status(403).json({
+              success: false,
+              code: "GITHUB_EMAIL_MISMATCH",
+              message: `Access Denied: Your login email (${user.email}) does not match your connected GitHub account email (${user.githubEmail}).`
+            });
+          }
+        }
       }
     }
 

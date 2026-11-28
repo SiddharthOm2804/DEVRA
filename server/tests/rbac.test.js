@@ -81,7 +81,7 @@ export async function runRbacTests() {
     assert.strictEqual(hasPermission(ROLES.DEVELOPER, PERMISSIONS.AGENT_APPLY), true);
     assert.strictEqual(hasPermission(ROLES.DEVELOPER, PERMISSIONS.ANALYSIS_TRIGGER), true);
     assert.strictEqual(hasPermission(ROLES.DEVELOPER, PERMISSIONS.REVIEW_READ), true);
-    assert.strictEqual(hasPermission(ROLES.DEVELOPER, PERMISSIONS.REVIEW_TRIGGER), false);
+    assert.strictEqual(hasPermission(ROLES.DEVELOPER, PERMISSIONS.REVIEW_TRIGGER), true);
     assert.strictEqual(hasPermission(ROLES.DEVELOPER, PERMISSIONS.USER_MANAGE), false);
     assert.strictEqual(hasPermission(ROLES.DEVELOPER, PERMISSIONS.REPO_DELETE), false);
 
@@ -107,13 +107,13 @@ export async function runRbacTests() {
     assert.ok(res.jsonData.message.includes("Access denied"));
   });
 
-  test("review trigger is restricted to architects and admins", () => {
-    for (const role of [ROLES.ARCHITECT, ROLES.ADMIN]) {
+  test("review trigger is permitted for developers, architects and admins, but denied for guests", () => {
+    for (const role of [ROLES.DEVELOPER, ROLES.ARCHITECT, ROLES.ADMIN]) {
       const { req, res, next, isNextCalled } = createMockReqRes({ user: { _id: "user-1", role } });
       requirePermission(PERMISSIONS.REVIEW_TRIGGER)(req, res, next);
       assert.strictEqual(isNextCalled(), true);
     }
-    for (const role of [ROLES.DEVELOPER, ROLES.GUEST]) {
+    for (const role of [ROLES.GUEST]) {
       const { req, res, next, isNextCalled } = createMockReqRes({ user: { _id: "user-1", role } });
       requirePermission(PERMISSIONS.REVIEW_TRIGGER)(req, res, next);
       assert.strictEqual(isNextCalled(), false);

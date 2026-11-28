@@ -366,8 +366,23 @@ export default function CodeReviewPage() {
       </div>
 
       {!canTriggerReview && (
-        <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Your {user?.role || "current"} account can view code reviews but cannot start one. Review triggering is limited to architects and admins.
+        <div role="note" className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+          Your account does not have permission to trigger reviews. Please contact an administrator.
+        </div>
+      )}
+
+      {user && !user.isGithubConnected && (
+        <div role="note" className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm text-sky-200 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Shield className="w-4 h-4 text-sky-400 shrink-0" />
+            <span>Connect your GitHub account ({user.email}) to automatically review your own repositories.</span>
+          </div>
+          <a
+            href="/repositories"
+            className="text-xs font-mono font-semibold px-3 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40"
+          >
+            Connect GitHub
+          </a>
         </div>
       )}
 
@@ -379,8 +394,8 @@ export default function CodeReviewPage() {
               <Play className="w-4 h-4" />
               <span>Configure &amp; Run AI Review</span>
             </div>
-            <span className="text-xs text-slate-500 font-mono">
-              Provider: <strong className="text-slate-800">Gemini 1.5 Pro / Local AST</strong>
+            <span className="text-xs text-slate-400 font-mono">
+              Provider: <strong className="text-white">OpenRouter / AI Engine</strong>
             </span>
           </div>
 
@@ -469,7 +484,7 @@ export default function CodeReviewPage() {
               rows={10}
               value={inputCode}
               onChange={(e) => setInputCode(e.target.value)}
-              className="w-full p-4 rounded-xl bg-[#070A0F] border border-slate-800 text-white font-mono text-xs leading-relaxed focus:outline-none focus:border-sky-500"
+              className="w-full p-4 rounded-xl bg-abyssal-dark border border-abyssal-border text-white font-mono text-xs leading-relaxed focus:outline-none focus:border-sky-500"
               placeholder="// Paste your source code here..."
             />
           </div>
@@ -515,7 +530,7 @@ export default function CodeReviewPage() {
                   className={`px-4 py-2.5 rounded-xl text-xs font-mono text-left whitespace-nowrap transition-all border shrink-0 ${
                     isSelected
                       ? "bg-slate-900 border-sky-400 text-white shadow-lg"
-                      : "bg-[#0C101A] border-slate-800 text-slate-400 hover:text-slate-200"
+                      : "bg-abyssal-card border-abyssal-border text-slate-400 hover:text-slate-200"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -780,7 +795,7 @@ export default function CodeReviewPage() {
 
                       {/* Expandable Body */}
                       {isExpanded && (
-                        <div className="px-5 pb-5 pt-1 space-y-4 border-t border-slate-800/80 bg-[#0A0E18]">
+                        <div className="px-5 pb-5 pt-1 space-y-4 border-t border-abyssal-border bg-abyssal-dark">
                           {/* Explanation */}
                           <div className="space-y-1.5 pt-2">
                             <span className="text-[10px] font-mono uppercase text-slate-500 tracking-wider block">
@@ -802,7 +817,7 @@ export default function CodeReviewPage() {
                                   Syntax-verified fix
                                 </span>
                               </div>
-                              <div className="p-3.5 rounded-lg bg-[#06080E] border border-slate-800 text-xs font-mono text-emerald-300/90 leading-relaxed overflow-x-auto">
+                              <div className="p-3.5 rounded-lg bg-abyssal-dark border border-abyssal-border text-xs font-mono text-emerald-300/90 leading-relaxed overflow-x-auto">
                                 <pre className="whitespace-pre">{fixSnippet}</pre>
                               </div>
                             </div>
@@ -833,7 +848,7 @@ export default function CodeReviewPage() {
                 {selectedReview.suggestions.map((sug, idx) => {
                   const isApplied = appliedSuggestions.has(idx);
                   return (
-                    <Card key={idx} className="bg-[#0C101A] border-slate-800 space-y-3.5">
+                    <Card key={idx} className="bg-abyssal-card border-abyssal-border space-y-3.5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5">
                           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -859,7 +874,7 @@ export default function CodeReviewPage() {
                       </p>
 
                       {sug.codeSnippet && (
-                        <div className="rounded-lg bg-[#070A0F] border border-slate-800 p-3.5 font-mono text-xs overflow-x-auto text-emerald-300/90 leading-relaxed">
+                        <div className="rounded-lg bg-abyssal-dark border border-abyssal-border p-3.5 font-mono text-xs overflow-x-auto text-emerald-300/90 leading-relaxed">
                           <pre>{sug.codeSnippet}</pre>
                         </div>
                       )}
@@ -872,7 +887,7 @@ export default function CodeReviewPage() {
 
           {/* Original Reviewed Code Snippet Viewer */}
           {selectedReview.codeSnippet && (
-            <Card className="bg-[#0A0D14] border-slate-800 space-y-3">
+            <Card className="bg-abyssal-card border-abyssal-border space-y-3">
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                 <span className="text-xs font-mono text-slate-400 flex items-center gap-2">
                   <FileCode className="w-4 h-4 text-slate-500" />
@@ -882,7 +897,7 @@ export default function CodeReviewPage() {
                   Read-only AST snapshot
                 </span>
               </div>
-              <pre className="p-3 bg-[#06080C] rounded-lg text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed max-h-72">
+              <pre className="p-3 bg-abyssal-dark rounded-lg text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed max-h-72">
                 {selectedReview.codeSnippet}
               </pre>
             </Card>
@@ -890,7 +905,7 @@ export default function CodeReviewPage() {
         </div>
       ) : (
         /* Empty State */
-        <Card className="p-12 text-center space-y-5 bg-[#0C101A] max-w-xl mx-auto">
+        <Card className="p-12 text-center space-y-5 bg-abyssal-card max-w-xl mx-auto">
           <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mx-auto">
             <Code2 className="w-6 h-6" />
           </div>
