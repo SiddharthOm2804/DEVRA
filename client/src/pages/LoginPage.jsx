@@ -150,27 +150,6 @@ export default function LoginPage() {
     }
   };
 
-  const handleForgotPasswordSubmit = async (e) => {
-    e.preventDefault();
-    setForgotErrorMsg(null);
-    setForgotSuccessMsg(null);
-
-    if (!forgotEmail.trim()) {
-      setForgotErrorMsg("Please provide your work email address.");
-      return;
-    }
-
-    setForgotSubmitting(true);
-    try {
-      const res = await authApi.forgotPassword(forgotEmail.trim());
-      setForgotSuccessMsg(res.message || "If an account with that email exists, reset instructions have been dispatched.");
-    } catch (err) {
-      setForgotErrorMsg(err.response?.data?.message || "Failed to process password reset request.");
-    } finally {
-      setForgotSubmitting(false);
-    }
-  };
-
   const displayError = localError || error;
 
   return (
@@ -560,7 +539,7 @@ export default function LoginPage() {
                       />
                     </div>
 
-                    <div className="space-y-2 pt-2">
+                    <div className="pt-2">
                       <Button
                         type="button"
                         variant="primary"
@@ -571,23 +550,6 @@ export default function LoginPage() {
                         icon={ArrowRight}
                       >
                         Verify Security Question
-                      </Button>
-
-                      <div className="relative flex py-1 items-center">
-                        <div className="flex-grow border-t border-abyssal-border"></div>
-                        <span className="flex-shrink mx-2 text-[10px] text-abyssal-muted uppercase font-mono">Or send email link</span>
-                        <div className="flex-grow border-t border-abyssal-border"></div>
-                      </div>
-
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        isLoading={forgotSubmitting}
-                        onClick={handleForgotPasswordSubmit}
-                        className="w-full text-xs"
-                      >
-                        Send Reset Link via Email
                       </Button>
                     </div>
                   </div>

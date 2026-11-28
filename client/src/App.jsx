@@ -9,7 +9,6 @@ import PageTransition from "./components/ui/PageTransition";
 const LandingPage = lazy(() => import("./pages/LandingPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/RegisterPage"));
-const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const RepositoryPage = lazy(() => import("./pages/RepositoryPage"));
 const RepositoryDetailsPage = lazy(() => import("./pages/RepositoryDetailsPage"));
@@ -19,7 +18,7 @@ const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 
 function PageLoader() {
   return (
-    <div className="min-h-screen bg-[#080B11] flex flex-col items-center justify-center p-6 space-y-4">
+    <div className="min-h-screen bg-abyssal-dark flex flex-col items-center justify-center p-6 space-y-4">
       <div className="w-10 h-10 rounded-full border-2 border-sky-500/20 border-t-sky-400 animate-spin" />
       <span className="text-xs font-mono text-slate-400 tracking-wider">Loading Devra...</span>
     </div>
@@ -84,7 +83,6 @@ export default function App() {
           <Route path="/" element={<PageTransition><LandingPage /></PageTransition>} />
           <Route path="/login" element={<PageTransition><LoginPage /></PageTransition>} />
           <Route path="/register" element={<PageTransition><RegisterPage /></PageTransition>} />
-          <Route path="/reset-password/:token" element={<PageTransition><ResetPasswordPage /></PageTransition>} />
 
           {/* Protected Application Console Pages */}
           <Route
