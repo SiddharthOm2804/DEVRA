@@ -2,43 +2,57 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Backend Tests](https://img.shields.io/badge/backend%20tests-122%20passed-success.svg)](server/test.js)
-[![AI Provider](https://img.shields.io/badge/AI%20Engine-OpenRouter%20%2F%20Gemini%202.5-43C7E8.svg)](https://openrouter.ai/)
+[![AI Engine](https://img.shields.io/badge/AI%20Engine-OpenRouter%20%2F%20Gemini%202.5-43C7E8.svg)](https://openrouter.ai/)
 [![Design System](https://img.shields.io/badge/design-Abyssal%20Command%20Center-0B1017.svg)](client/src/index.css)
+[![Node Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 
-> **DEVRA** is a developer intelligence platform combining WebGL 3D codebase architecture exploration, AST syntax extraction, vector-grounded Codebase RAG, and automated AI Code Reviews powered by OpenRouter / Gemini.
+> **DEVRA** is an autonomous developer intelligence and architecture exploration platform. It unifies **interactive 3D WebGL codebase topologies**, **AST syntax extraction**, **vector-grounded Codebase RAG**, and **multi-model AI Code Reviews** (OpenRouter / Gemini) into a centralized command center.
 
 ---
 
-## 🌟 Key Capabilities
+## 🌟 Key Features & Capabilities
 
-- **3D Spatial Codebase Explorer:** Real-time WebGL force-directed layout rendering codebases across multi-level of detail (LOD 0 Overview, LOD 1 Modules, LOD 2 Classes/Symbols, LOD 3 Deep AST) with instant AST search, node halos, and telemetry cockpits.
-- **Real-Time Source Code Viewer:** Direct integration between 3D nodes and real repository files with dynamic syntax highlighting, accurate CRLF/LF line counting, in-file search, jump-to-line, and AST symbol navigation.
-- **Tree-sitter WASM AST Ingestion:** Syntax-aware code chunking for JavaScript, TypeScript, Python, Go, Rust, and C/C++ that extracts functions, classes, interfaces, and module imports into deterministic chunk hashes.
-- **OpenRouter Multi-Model AI Engine:** Flexible LLM integration supporting OpenRouter models (`google/gemini-2.5-flash`, `anthropic/claude-3.5-sonnet`, `deepseek/deepseek-r1`), direct Gemini, or OpenAI with strict JSON-schema code review validation.
-- **Email & Ownership Protection:** Automated AI reviews enforce repository ownership and verified GitHub email matching to prevent unauthorized code inspection and API cost abuse.
-- **Vector-Grounded Retrieval (RAG):** RediSearch (`devra:idx:codebase`) vector search with HNSW and COSINE distance metrics, backed by persistent in-memory fallbacks when Redis is offline.
-- **Self-Service Security Question Recovery:** Account recovery secured with bcrypt-hashed secret questions directly in the login modal without email dependencies.
-- **Multi-User RBAC:** Role-based access control across Admin, Architect, and Developer roles.
+- **Live 3D AST Spatial Cockpit:** Real-time WebGL force-directed layout rendering codebases across multi-level of detail (LOD 0 Overview, LOD 1 Modules, LOD 2 Classes/Symbols, LOD 3 Deep AST) with instant AST search, node halos, and telemetry cockpits.
+- **Dynamic Real-Time Repository Health & Telemetry:** Dashboard metrics (AST Code Quality, Security Score, Open PR Deficiencies) dynamically compute in real-time based on active repository scans, verified code issues, and database telemetry.
+- **Interactive Source Code Viewer:** Direct integration between 3D spatial nodes and actual repository files with dynamic syntax highlighting, accurate CRLF/LF line counts, in-file keyword search, jump-to-line, and AST symbol navigation.
+- **Multi-Model AI Code Review Engine:** Powered by OpenRouter (`google/gemini-2.5-flash`, `anthropic/claude-3.5-sonnet`, `deepseek/deepseek-r1`), Google Gemini, or OpenAI with strict JSON-schema code review validation and automated bug/security detection.
+- **Email & Repository Ownership Verification:** AI reviews enforce repository ownership and verified GitHub email matching to guarantee privacy and prevent unauthorized codebase audits.
+- **Seamless GitHub Integration & Custom Repositories:** Connect via GitHub OAuth to automatically import public and private repositories, or directly add any custom public repository via Git URL without OAuth dependencies.
+- **Vector-Grounded Codebase RAG:** RediSearch (`devra:idx:codebase`) vector search with HNSW and COSINE distance metrics, with seamless persistent in-memory fallback when Redis is offline.
+- **Self-Service Security Question Account Recovery:** Fully self-contained password recovery secured with bcrypt-hashed secret questions chosen during registration — zero third-party email service dependencies.
+- **Multi-User Role-Based Access Control (RBAC):** Permission matrix supporting Admin, Architect, and Developer roles.
 
 ---
 
 ## 🛠️ Technology Stack
 
-- **Client:** React 18, Vite, Three.js, React Three Fiber, React Three Drei, Tailwind CSS, Lucide Icons, Framer Motion
-- **Backend:** Node.js (ESM), Express 4, Mongoose, ioredis, Web Tree-sitter WASM, Axios, BcryptJS, JSONWebToken
-- **Databases & Cache:** MongoDB Atlas / 7.0, Redis Cloud / Redis Stack (RediSearch & Pub/Sub), Docker Compose
-- **AI Providers:** OpenRouter (`https://openrouter.ai/api/v1`), Google Gemini, OpenAI
+| Domain | Technologies |
+|---|---|
+| **Frontend Client** | React 18, Vite, Three.js, React Three Fiber, React Three Drei, Tailwind CSS, Lucide Icons, Framer Motion |
+| **Backend API** | Node.js (ESM), Express 4, Mongoose, ioredis, Web Tree-sitter WASM, Axios, BcryptJS, JSONWebToken |
+| **Databases & Cache** | MongoDB Atlas / Local 7.0, Redis Cloud / Redis Stack (RediSearch & Pub/Sub), Docker Compose |
+| **AI Orchestration** | OpenRouter (`https://openrouter.ai/api/v1`), Google Gemini, OpenAI API |
+| **Architecture** | Clean monorepo (`client/`, `server/`, `shared/`) with unified root `.env` |
 
 ---
 
 ## 📁 Repository Structure
 
 ```
-├── client/           # React SPA (Vite, Three.js, Abyssal Command-Center theme)
-│   ├── src/          # Components, pages, hooks, 3D visualizers, styles
+├── client/           # React SPA (Vite, Three.js, Abyssal Command Center design)
+│   ├── src/
+│   │   ├── components/   # UI components, 3D visualizers, navigation
+│   │   ├── pages/        # Dashboard, Repositories, Reviews, Chat, Auth
+│   │   ├── services/     # Axios API client & endpoints
+│   │   └── context/      # AuthContext & persistent state
 │   └── nginx.conf    # Production Nginx reverse proxy configuration
-├── server/           # Express API server, Tree-sitter WASM, AI services
-│   ├── src/          # Controllers, models, routes, services, middleware
+├── server/           # Express API server, Tree-sitter WASM, AI review services
+│   ├── src/
+│   │   ├── config/       # Environment loading & DB configurations
+│   │   ├── controllers/  # Auth, repository, review, analysis controllers
+│   │   ├── models/       # User, Repository, Review, Analysis schemas
+│   │   ├── services/     # AI service, GitHub service, RAG vector store
+│   │   └── middleware/   # JWT auth & RBAC permissions
 │   └── tests/        # Comprehensive automated test suites (122 tests)
 ├── shared/           # Cross-package models, contracts, and shared constants
 ├── docker-compose.yml# Local container setup (MongoDB & Redis Stack)
@@ -47,38 +61,49 @@
 
 ---
 
-## 🚀 Quick Start (Local Development)
+## 🚀 Getting Started (Local Development)
 
 ### 1. Prerequisites
 - **Node.js**: v18 or v20+ LTS
 - **npm**: v9+
-- **MongoDB & Redis**: Local instances, Docker (`docker compose up -d mongodb redis`), or cloud instances (MongoDB Atlas & Redis Cloud)
+- **MongoDB**: Local MongoDB instance or free [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) cluster
+- **Redis** *(Optional)*: Local Redis Stack or free [Redis Cloud](https://redis.io/cloud/) (falls back to built-in in-memory vector store if absent)
 
-### 2. Installation & Configuration
+### 2. Installation
 
 ```bash
-# Clone the repository
+# 1. Clone repository
 git clone https://github.com/SiddharthOm2804/DEVRA.git
 cd DEVRA
 
-# Install all monorepo dependencies
+# 2. Install dependencies across monorepo
 npm install
-
-# Configure your root .env file
 ```
 
-Edit your root `.env` file with your credentials:
+### 3. Environment Configuration
+
+Create or update `.env` in the project root:
+
 ```dotenv
+# Server Configuration
 PORT=5001
 NODE_ENV=development
 CLIENT_URL=http://localhost:5173
+
+# Database & Cache
 MONGODB_URI=mongodb://127.0.0.1:27017/devra
 REDIS_HOST=127.0.0.1
 REDIS_PORT=6379
 
 # Security
-JWT_SECRET=your_super_secret_jwt_key_min_32_chars
-GITHUB_WEBHOOK_SECRET=your_webhook_secret
+JWT_SECRET=your_super_secret_jwt_key_min_32_characters
+JWT_EXPIRES_IN=7d
+GITHUB_WEBHOOK_SECRET=your_github_webhook_secret
+
+# GitHub OAuth Integration (Optional)
+GITHUB_CLIENT_ID=your_github_oauth_client_id
+GITHUB_CLIENT_SECRET=your_github_oauth_client_secret
+GITHUB_CALLBACK_URL=http://localhost:5001/api/auth/github/callback
 
 # AI Provider (OpenRouter recommended)
 AI_PROVIDER=openrouter
@@ -86,7 +111,11 @@ AI_API_KEY=sk-or-v1-your-openrouter-key-here
 AI_MODEL=google/gemini-2.5-flash
 ```
 
-### 3. Run Development Servers
+> **Tip for GitHub OAuth:** When registering your OAuth App on GitHub (*Settings > Developer Settings > OAuth Apps*):
+> - **Homepage URL:** `http://localhost:5173`
+> - **Authorization callback URL:** `http://localhost:5001/api/auth/github/callback`
+
+### 4. Run Development Server
 
 ```bash
 # Run both Backend API and Frontend Client concurrently
@@ -99,42 +128,51 @@ npm run dev
 
 ---
 
-## 🧪 Verification & Testing
+## 🧪 Testing & Quality Assurance
 
-DEVRA includes an automated test suite verifying security, AST logic, vector stores, and RBAC:
+DEVRA includes an automated test suite verifying security controls, AST parsing logic, vector stores, streaming protocols, and RBAC:
 
 ```bash
-# Run the complete backend test suite (122 passing tests)
+# Run complete test suite (122 tests passed)
 npm test
 
-# Build the production frontend client
+# Test frontend production build
 npm run build:client
 
-# Full project production build
+# Full monorepo build
 npm run build
 ```
 
 ---
 
-## ⚙️ Environment Variables Reference
+## ☁️ Deployment Guide
 
-| Variable | Scope | Required | Description | Default / Example |
-|---|---|---|---|---|
-| `PORT` | Server | Yes | Backend HTTP port | `5001` |
-| `NODE_ENV` | Server | Yes | Environment mode (`development` or `production`) | `development` |
-| `CLIENT_URL` | Server | Yes | Allowed frontend origin for CORS | `http://localhost:5173` |
-| `MONGODB_URI` | Server | Yes | MongoDB connection string | `mongodb://127.0.0.1:27017/devra` |
-| `JWT_SECRET` | Server | Yes | High-entropy secret for signing JWTs (min 32 chars) | `32+ characters` |
-| `AI_PROVIDER` | Server | No | Active AI provider (`openrouter`, `gemini`, `openai`) | `openrouter` |
-| `AI_API_KEY` | Server | No | API Key for OpenRouter, Gemini, or OpenAI | `sk-or-v1-...` |
-| `AI_MODEL` | Server | No | Active AI model | `google/gemini-2.5-flash` |
-| `REDIS_HOST` | Server | No | Redis host (falls back to in-memory store if offline) | `127.0.0.1` |
-| `REDIS_PORT` | Server | No | Redis port | `6379` |
-| `GITHUB_CLIENT_ID` | Server | Optional | GitHub OAuth Client ID for account pairing | `Ov23li...` |
-| `GITHUB_CLIENT_SECRET` | Server | Optional | GitHub OAuth Client Secret | `...` |
-| `GITHUB_CALLBACK_URL` | Server | Optional | GitHub OAuth Callback URL | `http://localhost:5001/api/auth/github/callback` |
-| `GITHUB_WEBHOOK_SECRET` | Server | Optional | Secret for GitHub webhook HMAC validation | `...` |
-| `VITE_API_URL` | Client | Optional | Base API URL (leave empty for same-origin proxy) | `http://localhost:5001` |
+### Deploying Backend (e.g. Render / Railway / Cloud VM)
+1. **Build Command:** `npm --prefix server install`
+2. **Start Command:** `npm --prefix server start`
+3. **Environment Variables:**
+   - `PORT=5001`
+   - `NODE_ENV=production`
+   - `CLIENT_URL=https://your-frontend-domain.com`
+   - `MONGODB_URI=mongodb+srv://...`
+   - `JWT_SECRET=your_production_secret_min_32_chars`
+   - `AI_PROVIDER=openrouter`
+   - `AI_API_KEY=sk-or-v1-...`
+   - `GITHUB_CALLBACK_URL=https://your-backend-domain.com/api/auth/github/callback`
+
+### Deploying Frontend (e.g. Vercel / Netlify / Cloudflare Pages)
+1. **Root Directory:** `client`
+2. **Build Command:** `npm run build`
+3. **Output Directory:** `dist`
+4. **Environment Variables:**
+   - `VITE_API_URL=https://your-backend-domain.com`
+
+---
+
+## 👥 Authors & Contributors
+
+- **Siddharth Om** ([@SiddharthOm2804](https://github.com/SiddharthOm2804))
+- **Priyanshu Gupta**
 
 ---
 
